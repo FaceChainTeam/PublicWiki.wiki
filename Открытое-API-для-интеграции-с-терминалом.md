@@ -16,14 +16,14 @@
 |**GET**|`/api/user/{id}` Метод возвращает данные пользователя по ID|
 |Входные параметры:|`id` (целое число) - ID выбранного пользователя|
 |Пример:|`http://api.ovision.beget.tech/api/user/1`|
-|Ответ сервера:|```{"status": "success","result": {"id": 1, "last_name": "Иванов", "first_name": "Иван", "sec_name": "Иванович", "active": 1, "cards": [{"name": "Карта 1", "number": 126535}],"photo": "/img/cache/img-45243562.jpg", "phone": "+78934002234"}}```|
+|Ответ сервера:|```{"status": "success","result": {"id": 1, "full_name": "Иванов Иван Иванович", "active": 1, "cards": [{"name": "Карта 1", "number": 126535}],"photo": "/img/cache/img-45243562.jpg", "phone": "+78934002234"}}```|
 |||
 |**POST**|`/api/user/add` Метод добавляет нового пользователя|
-|Входные параметры:|`{"first_name": string, "last_name": string, "sec_name": string,"phone": string, "cards": [{"name": string, "number": number}], "visit_purpose": string, "company_name": string,"photo": base64, "active": bool}`|
+|Входные параметры:|`{"full_name": string,"phone": string, "cards": [{"name": string, "number": number}], "visit_purpose": string, "company_name": string,"photo": base64, "active": bool}`|
 |Ответ сервера:|`{"status": "succes", "retult": {"userId": integer}}`|
 |||
 |**POST**|`/api/user/{id}` Обновление пользователя с ID|
-|Входные параметры:|`{"first_name": string, "last_name": string, "sec_name": string,"phone": string, "cards": [{"name": string, "number": number}], "visit_purpose": string, "company_name": string,"photo": base64, "active": bool}`|
+|Входные параметры:|`{"full_name": string,"phone": string, "cards": [{"name": string, "number": number}], "visit_purpose": string, "company_name": string,"photo": base64, "active": bool}`|
 |Ответ сервера:|`{"status": "succes", "retult": {"userId": integer}}`|
 |||
 |**DELETE**|`/api/user/{id}` Метод помечает на удаление пользователя по ID|
