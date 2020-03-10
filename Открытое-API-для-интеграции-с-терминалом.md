@@ -7,7 +7,7 @@
 | Пример:| `http://api.ovision.beget.tech/api/user/token` |
 |Ответ сервера:|`{"success": {"token":"eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJsdW1lbi1qd3QiLCJzdWIiOjEsImlhdCI6MTU4MjA1NDAwOCwiZXhwIjoxNTgyMDU3NjA4fQ.qXpM0_5An5JgjhC-lYfXo8StkRq7y8eJoR0ezpI140Y"}}`|
 |||
-||Все остальные методы должны авторизоваться вышеуказанным токеном в через параметры заголовка ` header: { "token": "......" }`|
+||Все остальные методы должны авторизоваться вышеуказанным токеном в через параметры заголовка ` 'headers' => ['Accept' => 'application / json','Authorization' => 'Bearer'. $accessToken,]`|
 |**GET**|`/api/users` Метод возвращает список пользователей|
 |Входные параметры:|  `page` - страница результатов (по умолчанию 1),  `limit` - количество записей на странице (по умолчанию 500)|
 |Пример:|`http://api.ovision.beget.tech/api/users?page=1&limit=100`|
