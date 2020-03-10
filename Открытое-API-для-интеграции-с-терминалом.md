@@ -4,7 +4,7 @@
 |--|--|
 |**POST**|`/api/login` Метод возвращает токен после авторизации email и password |
 |Пример Входных параметров в формате Json:| `{	"email": "admin@my.ru",	"password": "tAPbVbCjtYhXfbgrbpQgNsd" }`| 
-| Пример:| `http://http://terminal.ovision.co.uk/api/login` |
+| Пример:| `http://terminal.ovision.co.uk/api/login` |
 |Ответ сервера:|`{"success": {"token":"eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJsdW1lbi1qd3QiLCJzdWIiOjEsImlhdCI6MTU4MjA1NDAwOCwiZXhwIjoxNTgyMDU3NjA4fQ.qXpM0_5An5JgjhC-lYfXo8StkRq7y8eJoR0ezpI140Y"}}`|
 |||
 ||Все остальные методы должны авторизоваться вышеуказанным токеном в через параметры заголовка ` 'headers' => ['Accept' => 'application / json','Authorization' => 'Bearer'. $accessToken,]`|
