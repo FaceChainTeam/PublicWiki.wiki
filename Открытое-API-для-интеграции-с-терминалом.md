@@ -1,32 +1,119 @@
 ## API для интеграции сервисов к терминалу
-### Методы API:
+### методы REST API:
 |Метод|Описание|
 |--|--|
-|**POST**|`/api/login` Метод возвращает токен после авторизации email и password |
-|Пример Входных параметров в формате Json:| `{	"email": "admin@my.ru",	"password": "tAPbVbCjtYhXfbgrbpQgNsd" }`| 
-| Пример:| `http://demo.ovision.co.uk/api/login` |
-|Ответ сервера:|`{"success": {"token":"eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJsdW1lbi1qd3QiLCJzdWIiOjEsImlhdCI6MTU4MjA1NDAwOCwiZXhwIjoxNTgyMDU3NjA4fQ.qXpM0_5An5JgjhC-lYfXo8StkRq7y8eJoR0ezpI140Y"}}`|
+|**POST**|`/api/auth/create` Метод регистрирует нового администратора или охранника|
+|Входные параметры:|  `username` - Login пользователя,  `password` - пароль, `first_name` - Имя, `last_name` - Фамилия, `middle_name` - отчество |
+|Ответ сервера:|`{"first_name": "Иван", "last_name": "Иванов", "middle_name": "", "type_user": "admin", "data": {}, "photo": ""}`|
+|Ответ ошибки: |`{"success": false, "message": "<сообщение об ошибке>"}`|
 |||
-||Все остальные методы должны авторизоваться вышеуказанным токеном в через параметры заголовка ` 'headers' => ['Accept' => 'application / json','Authorization' => 'Bearer'. $accessToken,]`|
-|**GET**|`/api/users` Метод возвращает список пользователей|
-|Входные параметры:|  `page` - страница результатов (по умолчанию 1),  `limit` - количество записей на странице (по умолчанию 500)|
-|Пример:|`http://api.ovision.beget.tech/api/users?page=1&limit=100`|
-|Ответ сервера:|```{"sucess": {"data":[{"id":1,"full_name":"Иванов Иван Иванович", "user_type":"employee","company_name":"AlgoTestCompany","visit_purpose":"","active":1},{"id":26, "full_name":"Петров Семен Денисович", "user_type":"employee","company_name":"AlgoTestCompany","visit_purpose":"","active":1}],"page-information":{"current-page":1,"total-pages":1,"per-page":100}}}```|
+|**POST**|`/api/auth/login` Метод авторизирует сервис|
+|Входные параметры:|  `{"username": "<login>", "password": "пароль"}`|
+|Ответ сервера:|`{"status": "success"}` возвращается заголовок `Authorization: Bearer <token>`|
+|Ответ ошибки: |`{"success": false, "message": "<сообщение об ошибке>"}`|
 |||
-|**GET**|`/api/user/{id}` Метод возвращает данные пользователя по ID|
-|Входные параметры:|`id` (целое число) - ID выбранного пользователя|
-|Пример:|`http://api.ovision.beget.tech/api/user/1`|
-|Ответ сервера:|```{"sucess": {"id": 1, "full_name": "Иванов Иван Иванович", "active": 1, "cards": [{"name": "Карта 1", "number": 126535}],"photo": "/img/cache/img-45243562.jpg", "phone": "+78934002234"}}```|
+|**GET**|`/api/auth/refresh` Метод обновляет сессию 1 раз в 30 минут|
+|Входные параметры:|  `Authorization: Bearer <token>`|
+|Ответ сервера:|`{"status": "success"}` возвращается новый заголовок `Authorization: Bearer <token>`|
+|Ответ ошибки: |`{"success": false, "message": "<сообщение об ошибке>"}`|
 |||
-|**POST**|`/api/user/add` Метод добавляет нового пользователя|
-|Входные параметры:|`{"full_name": string,"phone": string, "cards": [{"name": string, "number": number}], "visit_purpose": string, "company_name": string,"photo": base64, "active": bool}`|
-|Ответ сервера:|`{"sucess": {"user_id": integer}}`|
+|**GET**|`/api/auth/user` Метод получает авторизованного пользователя|
+|Входные параметры:|  `Authorization: Bearer <token>`|
+|Ответ сервера:|`{"data": {"id": 1, "first_name": "Admin", "last_name": "", "middle_name": "", "phone": "", "type_user": "admin", "blocked": false, "blacklisted": false, "photo": "", "data":{}, "created_at": nil, "updated_at": nil, "deleted_at": nil}}` |
+|Ответ ошибки: |`{"success": false, "message": "<сообщение об ошибке>"}`|`|
 |||
-|**POST**|`/api/user/{id}` Обновление пользователя с ID|
-|Входные параметры:|`{"full_name": string,"phone": string, "cards": [{"name": string, "number": number}], "visit_purpose": string, "company_name": string,"photo": base64, "active": bool}`|
-|Ответ сервера:|`{"sucess": {"user_id": integer}}`|
+|**GET**|`/api/users` Метод возвращяет список зарегистрированных пользователей|
+|Входные параметры:|  `page` - страница результатов (по умолчанию 1), `limit` - число записей на странице (по умолчанию 30)|
+|Ответ сервера:|`{"page-information":{"current-page":1,"total-pages":10,"per-page":1000},"data":[{"id":1,"blocked":false,"first_name":"Иван", "last_name": "Иванов", "middle_name": "Иванович", "type_user": "guest",    "blocklistd": false, "phone": "+700000000", "data": {}, "created_at": "2020-04-01 16:05:34", "updated_at": "2020-04-01 16:05:34", "deleted_at": nil=}]}`|
+|Ответ ошибки: |`{"success": false, "message": "<сообщение об ошибке>"}`|
 |||
-|**DELETE**|`/api/user/{id}` Метод помечает на удаление пользователя по ID|
-|Входные параметры:|`id` (целое число) - ID выбранного пользователя|
-|Ответ сервера:|`{"sucess": "Ok"}`|
-
+|**GET**|`/api/user/1` Метод запрашивает пользоватедя с ID 1|
+|Ответ сервера:|`{ "status": "success", "data": {"id": 1, "first_name": "Admin", "last_name": "", "middle_name": "", "phone": "", "type_user": "admin", "blocked": false, "blacklisted": false,  "subdivisions": [{ id: 2, name: "o.vision/Отдел продаж"}],"photo": "", "data":{}, "created_at": nil, "updated_at": nil, "deleted_at": nil}}`|
+|Ответ ошибки: |`{"success": false, "message": "<сообщение об ошибке>"}`|
+|||
+|**POST**|`/api/user/add` Метод добавляет нового пользоватедя|
+|Входные параметры:|`{"first_name": "Иван", "last_name": "Иванов", "middle_name": "", "type_user": "admin", "data": {}, "photo": ""}`|
+|Ответ сервера:|`{"id": 1, "first_name": "Admin", "last_name": "", "middle_name": "", "phone": "", "type_user": "admin", "blocked": false, "blacklisted": false, "subdivisions": [2] "photo": "", "data":{}, "created_at": nil, "updated_at": nil, "deleted_at": nil}`|
+|Ответ ошибки: |`{"success": false, "message": "<сообщение об ошибке>"}`|
+|||
+|**POST**|`/api/user/1` Метод редактирует пользоватедя с ID 1 |
+|Входные параметры:|`{"first_name": "Иван", "last_name": "Иванов", "middle_name": "", "type_user": "admin", "data": {}, "photo": ""}`|
+|Ответ сервера:|`{"id": 1, "first_name": "Admin", "last_name": "", "middle_name": "", "phone": "", "type_user": "admin", "blocked": false, "blacklisted": false, "photo": "", "data":{}, "created_at": nil, "updated_at": nil, "deleted_at": nil}`|
+|Ответ ошибки: |`{"success": false, "message": "<сообщение об ошибке>"}`|
+|||
+|**DELETE**|`/api/user/1` Метод удаляет пользоватедя с ID 1 |
+|Ответ сервера:|`{"status": "success"}`|
+|Ответ ошибки: |`{"success": false, "message": "<сообщение об ошибке>"}`|
+|||
+|**PUT**|`/api/user/1/blocked` Метод блокирует пользоватедя с ID 1 |
+|Ответ сервера:|`{"status": "success"}`|
+|Ответ ошибки: |`{"success": false, "message": "<сообщение об ошибке>"}`|
+|||
+|**PUT**|`/api/user/1/unblocked` Метод разблокирует пользоватедя с ID 1 |
+|Ответ сервера:|`{"status": "success"}`|
+|Ответ ошибки: |`{"success": false, "message": "<сообщение об ошибке>"}`|
+|||
+|**PUT**|`/api/user/1/blacklisted` Метод помещает пользователя  с ID 1 в черный список |
+|Ответ сервера:|`{"status": "success"}`|
+|Ответ ошибки: |`{"success": false, "message": "<сообщение об ошибке>"}`|
+|||
+|**PUT**|`/api/user/1/unblacklisted` Метод убрает пользователя  с ID 1 из черного списка |
+|Ответ сервера:|`{"status": "success"}`|
+|Ответ ошибки: |`{"success": false, "message": "<сообщение об ошибке>"}`|
+|||
+||**Зональность**|
+|**GET**|`/api/zones` Метод возвращяет список зон устройств|
+|Входные параметры:|  `page` - страница результатов (по умолчанию 1), `limit` - число записей на странице (по умолчанию 30)|
+|Ответ сервера:|`{"count": 1,"items":[{"id":1,"name":"Главный вход","parent_id": nil }]}`|
+|Ответ ошибки: |`{"success": false, "message": "<сообщение об ошибке>"}`|
+|||
+|**GET**|`/api/zone/1` Метод запрашивает Зону с ID 1|
+|Ответ сервера:|`{"id":1,"name":"Главный вход","parent_id": nil }`|
+|Ответ ошибки: |`{"success": false, "message": "<сообщение об ошибке>"}`|
+|||
+|**POST**|`/api/zone/add` Метод добавляет новую зону|
+|Входные параметры:|`{"name":"Второй этаж","parent_id": 1 }`|
+|Ответ сервера:|`{"id": 2, "name":"Второй этаж","parent_id": 1}`|
+|Ответ ошибки: |`{"success": false, "message": "<сообщение об ошибке>"}`|
+|||
+|**POST**|`/api/zone/1` Метод редактирует зону с ID 1 |
+|Входные параметры:|`{"name":"Главный вход - зона 1","parent_id": nil }`|
+|Ответ сервера:|`{"id":1,"name":"Главный вход - зона 1","parent_id": nil}`|
+|Ответ ошибки: |`{"success": false, "message": "<сообщение об ошибке>"}`|
+|||
+|**DELETE**|`/api/zone/2` Метод удаляет зону с ID 2 |
+|Ответ сервера:|`{"status": "success"}`|
+|Ответ ошибки: |`{"success": false, "message": "<сообщение об ошибке>"}`|
+|||
+||**Карточки**|
+|**GET**|`/api/cards/{uid}` Метод возвращяет список карточек пользователя `uid (int)`|
+|Ответ сервера:|`{"count": 1,"items":[{"id":1,"name":"Карточка","users_id": 2, "serial": "", "number": "", "full_number": 12387542, "expire_date": nil, "active": true }]}`|
+|Ответ ошибки: |`{"success": false, "message": "<сообщение об ошибке>"}`|
+|||
+|**GET**|`/api/card/1` Метод запрашивает карточку с ID 1|
+|Ответ сервера:|`{"id":1,"name":"Карточка","users_id": 2, "serial": "", "number": "", "full_number": 12387542, "expire_date": nil, "active": true }`|
+|Ответ ошибки: |`{"success": false, "message": "<сообщение об ошибке>"}`|
+|||
+|**POST**|`/api/card/add` Метод добавляет новую карту|
+|Входные параметры:|`{"name":"Карточка","users_id": 2, "serial": "", "number": "", "full_number": 12387542, "expire_date": nil, "active": true }`|
+|Ответ сервера:|`{"id": 2, "name":"Карточка","users_id": 2, "serial": "", "number": "", "full_number": 12387542, "expire_date": nil, "active": true }}`|
+|Ответ ошибки: |`{"success": false, "message": "<сообщение об ошибке>"}`|
+|||
+|**POST**|`/api/card/1` Метод редактирует карту с ID 1 |
+|Входные параметры:|`{"id":1,"name":"Карточка 2","users_id": 2, "serial": "", "number": "", "full_number": 12387542, "expire_date": nil, "active": true }`|
+|Ответ сервера:|`{"id":1,"name":"Карточка 2","users_id": 2, "serial": "", "number": "", "full_number": 12387542, "expire_date": nil, "active": true }`|
+|Ответ ошибки: |`{"success": false, "message": "<сообщение об ошибке>"}`|
+|||
+|**DELETE**|`/api/card/2` Метод удаляет карту с ID 2 |
+|Ответ сервера:|`{"status": "success"}`|
+|Ответ ошибки: |`{"success": false, "message": "<сообщение об ошибке>"}`|
+|||
+||**Визиты**|
+|**GET**|`/api/visitors?latestvisit=1587588178` Метод возвращяет список визитов от последней временной метки|
+|Ответ сервера:|`{"status": "success","data": [{"users_id": 3,"Photo": "user_8f4614b0881be4323c994fd3ee3b547a.png","full_name": "Сергей Щелконогов","blacklist": false, "blocked": false,"type_user": "guest", "data": "{ "temperature": 36.6, "zone": "Ovision Office" }", "organization": [{ "id": 2, "name": "Company/Subvision"}], "purpose": "exit", "CreatedAt": "2020-04-22T20:42:58.623409Z"}],"latestvisit": 1587588179 }`|
+|Ответ ошибки: |`{"success": false, "message": "<сообщение об ошибке>"}`|
+|||
+||**Подразделения**|
+|**GET**|`/api/subdivisions` Метод возвращяет дерево подразделений|
+|Ответ сервера:|`{"status": "success", "data":[{"id":1,"name":"o.vision","childs":[{"id":2,"name":"Отдел софта","childs":[]}]}]}`|
+|Ответ ошибки: |`{"success": false, "message": "<сообщение об ошибке>"}`|
