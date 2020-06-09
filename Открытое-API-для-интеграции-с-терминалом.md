@@ -110,7 +110,7 @@
 |||
 ||**Визиты**|
 |**GET**|`/api/visitors?latestvisit=1587588178` Метод возвращяет список визитов от последней временной метки|
-|Ответ сервера:|`{"status": "success","data": [{"users_id": 3,"Photo": "user_8f4614b0881be4323c994fd3ee3b547a.png","full_name": "Сергей Щелконогов","blacklist": false, "blocked": false,"type_user": "guest", "data": "{ "temperature": 36.6, "zone": "Ovision Office" }", "organization": [{ "id": 2, "name": "Company/Subvision"}], "purpose": "exit", "CreatedAt": "2020-04-22T20:42:58.623409Z"}],"latestvisit": 1587588179 }`|
+|Ответ сервера:|`{"status": "success","data": [{"users_id": 3,"Photo": "user_8f4614b0881be4323c994fd3ee3b547a.png","full_name": "Сергей Щелконогов","blacklist": false, "blocked": false,"type_user": "guest", "data": "{ \"temperature\": 36.6, \"zone\": \"Ovision Office\" }", "organization": [{ "id": 2, "name": "Company/Subvision"}], "purpose": "exit", "CreatedAt": "2020-04-22T20:42:58.623409Z"}],"latestvisit": 1587588179 }`|
 |Ответ ошибки: |`{"success": false, "message": "<сообщение об ошибке>"}`|
 |||
 ||**Подразделения**|
