@@ -5,7 +5,7 @@
 ```
 { "iid": 1, "terminal_url": "http://192.168.88.163:8080", "sync_key": "dsje876-k879hg-hdj4gh-dsjh45", "action": "init", "settings": "" }
 ``` 
-получаем ответ от сервиса:
+получаем ответ от подключаемого сервиса:
 ```
 {
     "status": "success",
@@ -13,7 +13,7 @@
     "result": "[{\"name\":\"url\",\"title\":\"Сервер АРМ Орион Про\",\"type\":\"text\",\"value\":\"127.0.0.1\\\\SQLSERVER2012\"},{\"name\":\"username\",\"title\":\"Логин\",\"type\":\"text\",\"value\":\"sa\"},{\"name\":\"password\",\"title\":\"Пароль\",\"type\":\"password\",\"value\":\"123456\"}]"
 }
 ``` 
-3. Для активации подключения - отправляем аналогичный запрос с настройками
+3. Для активации подключения - отправляем аналогичный запрос /syncSetings с настройками:
 ```
 { "iid": 1, "terminal_url": "http://192.168.88.163:8080", "sync_key": "dsje876-k879hg-hdj4gh-dsjh45", "action": "set", "settings": "[{\"name\":\"url\",\"title\":\"Сервер АРМ Орион Про\",\"type\":\"text\",\"value\":\"127.0.0.1\\\\SQLSERVER2012\"},{\"name\":\"username\",\"title\":\"Логин\",\"type\":\"text\",\"value\":\"sa\"},{\"name\":\"password\",\"title\":\"Пароль\",\"type\":\"password\",\"value\":\"123456\"}]" }
 ``` 
@@ -23,6 +23,26 @@
     "status": "success"
 }
 ```
+### Создание Bearer токена для подключения к терминалу
+Чтобы подключиться к терминалу мы используем 3 основных параметров:
+1. Токен авторизации (key)
+2. SyncKey - динамический ключ авторизации, изменяется каждый раз при запросе /syncSetings
+3. IID - ID интеграции в ПО "Терминал" O.Vision (передается каждый раз в заголовке запроса)
+Смысл авторизации следующий: Терминал генерирует уникальный SyncKey строку, отправляет его и IID в запросе на подключаемый сервис в запросе, а тот создает  Bearer token из SyncKey Шифрованием SHA256 используя токен авторизации.
+
+Пример на языке golang:
+```
+...
+token := jwt.NewWithClaims(jwt.SigningMethodHS256, jwt.MapClaims{
+   "synckey": config.SyncKey,
+})
+tokenString, err := token.SignedString([]byte(key))
+
+ctx.Header("Content-Type", "application/json")
+ctx.Header("Authorization", "Bearer "+tokenString)
+ctx.Header("IID", config.IID)
+```    
+  
 
 ### методы REST API:
 |Метод|Описание|
