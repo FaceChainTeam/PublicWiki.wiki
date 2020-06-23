@@ -79,3 +79,14 @@ ctx.Header("IID", config.IID)
 |**GET**|`/api/subdivisions` Метод возвращает дерево подразделений|
 |Ответ сервера:|`{"status": "success", "data":[{"id":1,"name":"o.vision","childs":[{"id":2,"name":"Отдел софта","childs":[]}]}]}`|
 |Ответ ошибки: |`{"success": false, "message": "<сообщение об ошибке>"}`|
+
+### Запросы, которые отправляет "Terminal" на интегрированное устройство (требуется реализовать):
+|Метод|Описание|
+|--|--|
+|**POST**|`/syncSettings` Метод передает запрос 2 раза, 1. - инициализация соединения, 2. - передача ключа синхронизации и запуск интеграции|
+|Входные параметры инициализации:|  `{"iid": 1, "terminal_url": "http://192.168.1.36:8080", "sync_key": "1c36f982-a86a-4fa5-ae08-cf5a84b05108", "action": "init", "settings": ""}`  iid номер интеграции в Terminal|
+|Ответ сервера:|`{ "status": "success", "message": "","result": "[{\"name\":\"url\",\"title\":\"Сервер АРМ Орион Про\",\"type\":\"text\",\"value\":\"127.0.0.1\\\\SQLSERVER2012\"},{\"name\":\"username\",\"title\":\"Логин\",\"type\":\"text\",\"value\":\"sa\"},{\"name\":\"password\",\"title\":\"Пароль\",\"type\":\"password\",\"value\":\"123456\"}]" }`|
+|Входные параметры запуска:|  `{"iid": 1, "terminal_url": "http://192.168.1.36:8080", "sync_key": "1c36f982-a86a-4fa5-ae08-cf5a84b05108", "action": "set", "settings":"[{\"name\":\"url\",\"title\":\"Сервер АРМ Орион Про\",\"type\":\"text\",\"value\":\"127.0.0.1\\\\SQLSERVER2012\"},{\"name\":\"username\",\"title\":\"Логин\",\"type\":\"text\",\"value\":\"sa\"},{\"name\":\"password\",\"title\":\"Пароль\",\"type\":\"password\",\"value\":\"123456\"}]"}`  iid номер интеграции в Terminal|
+|Ответ сервера:|`{ "status": "success" }`| 
+|Ответ ошибки: |`{"success": false, "message": "<сообщение об ошибке>"}`|
+|||
