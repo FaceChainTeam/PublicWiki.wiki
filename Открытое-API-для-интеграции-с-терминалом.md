@@ -47,26 +47,59 @@ ctx.Header("IID", config.IID)
 ### методы REST API:
 |Метод|Описание|
 |--|--|
-|**GET**|`/api/users` Метод возвращяет список зарегистрированных пользователей|
+|**GET**|`/api/users` Метод возвращает список зарегистрированных пользователей|
 |Входные параметры:|  `page` - страница результатов (по умолчанию 1), `limit` - число записей на странице (по умолчанию 30)|
 |Ответ сервера:|`{"page-information":{"current-page":1,"total-pages":10,"per-page":1000},"data":[{"id":1,"blocked":false,"first_name":"Иван", "last_name": "Иванов", "middle_name": "Иванович", "type_user": "guest",    "blocklistd": false, "phone": "+700000000", "data": {}, "created_at": "2020-04-01 16:05:34", "updated_at": "2020-04-01 16:05:34", "deleted_at": nil=}]}`|
 |Ответ ошибки: |`{"success": false, "message": "<сообщение об ошибке>"}`|
 |||
-|**GET**|`/api/user/1` Метод запрашивает пользоватедя с ID 1|
+|**GET**|`/api/users/ids` Метод возвращает список users_id и external_id|
+|Входные параметры:|  `page` - страница результатов (по умолчанию 1), `limit` - число записей на странице (по умолчанию 10000)|
+|Ответ сервера:|`{"pagination":{"current_page":1,"total":10,"per_page":1000},"data":[{"users_id":2,"external_id": "1"},{"users_id":3,"external_id": "2"}]}`|
+|Ответ ошибки: |`{"success": false, "message": "<сообщение об ошибке>"}`|
+|||
+|**GET**|`/api/user/1` Метод запрашивает пользователя с ID 1|
 |Ответ сервера:|`{ "status": "success", "data": {"id": 1, "first_name": "Admin", "last_name": "", "middle_name": "", "phone": "", "type_user": "admin", "blocked": false, "blacklisted": false,  "subdivisions": [{ id: 2, name: "o.vision/Отдел продаж"}],"photo": "", "data":{}, "created_at": nil, "updated_at": nil, "deleted_at": nil}}`|
 |Ответ ошибки: |`{"success": false, "message": "<сообщение об ошибке>"}`|
 |||
-|**POST**|`/api/user/add` Метод добавляет нового пользоватедя|
+|**PUT**|`/api/user/add` Метод добавляет нового пользователя|
 |Входные параметры:|`{"external_id": "1","first_name": "Иван", "last_name": "Иванов", "middle_name": "", "type_user": "admin", "data": {}, "photo": ""}`|
-|Ответ сервера:|`{"id": 1, "first_name": "Admin", "last_name": "", "middle_name": "", "phone": "", "type_user": "admin", "blocked": false, "blacklisted": false, "subdivisions": [2] "photo": "", "data":{}, "created_at": nil, "updated_at": nil, "deleted_at": nil}`|
+|Ответ сервера:|`{"status":"success", "data": {"id": 1, "first_name": "Admin", "last_name": "", "middle_name": "", "phone": "", "type_user": "admin", "blocked": false, "blacklisted": false, "subdivisions": [2] "photo": "", "data":{}, "created_at": nil, "updated_at": nil, "deleted_at": nil}}`|
 |Ответ ошибки: |`{"success": false, "message": "<сообщение об ошибке>"}`|
 |||
-|**POST**|`/api/user/1` Метод редактирует пользоватедя с ID 1 |
+|**PUT**|`/api/user/1` Метод редактирует пользователя с ID 1 |
 |Входные параметры:|`{"external_id": "1", "first_name": "Иван", "last_name": "Иванов", "middle_name": "", "type_user": "admin", "data": {}, "photo": ""}`|
-|Ответ сервера:|`{"id": 1, "first_name": "Admin", "last_name": "", "middle_name": "", "phone": "", "type_user": "admin", "blocked": false, "blacklisted": false, "photo": "", "data":{}, "created_at": nil, "updated_at": nil, "deleted_at": nil}`|
+|Ответ сервера:|`{"status":"success"}`|
 |Ответ ошибки: |`{"success": false, "message": "<сообщение об ошибке>"}`|
 |||
-|**DELETE**|`/api/user/1` Метод удаляет пользоватедя с ID 1 |
+|**DELETE**|`/api/user/1` Метод удаляет пользователя с ID 1 |
+|Ответ сервера:|`{"status": "success"}`|
+|Ответ ошибки: |`{"success": false, "message": "<сообщение об ошибке>"}`|
+|||
+||**Подразделения**|
+|**GET**|`/api/subdivisions` Метод возвращает дерево подразделений|
+|Ответ сервера:|`{"status": "success", "data":[{"id":1,"name":"o.vision","childs":[{"id":2,"name":"Отдел софта","childs":[]}]}]}`|
+|Ответ ошибки: |`{"success": false, "message": "<сообщение об ошибке>"}`|
+|||
+|**GET**|`/api/subdivisions/ids` Метод возвращает список subdivisions_id и external_id|
+|Входные параметры:|  `page` - страница результатов (по умолчанию 1), `limit` - число записей на странице (по умолчанию 10000)|
+|Ответ сервера:|`{"pagination":{"current_page":1,"total":10,"per_page":1000},"data":[{"subdivisions_id":2,"external_id": "1"},{"users_id":3,"external_id": "2"}]}`|
+|Ответ ошибки: |`{"success": false, "message": "<сообщение об ошибке>"}`|
+|||
+|**GET**|`/api/subdivision/1` Метод запрашивает подразделение с ID 1|
+|Ответ сервера:|`{ "status": "success", "data": {"id": 1, "parent_id": "", "name": "Company", "zones_id": "1", "schedules_id": "", "created_at": nil }}`|
+|Ответ ошибки: |`{"success": false, "message": "<сообщение об ошибке>"}`|
+|||
+|**PUT**|`/api/subdivision/add` Метод добавляет новое подразделение|
+|Входные параметры:|`{"external_id": "1","name": "Company", "zones_id": "1", "schedules_id": "" }`|
+|Ответ сервера:|`{ "status": "success", "data": {"id": 1, "parent_id": "", "name": "Company", "zones_id": "1", "schedules_id": "", "created_at": nil }}`|
+|Ответ ошибки: |`{"success": false, "message": "<сообщение об ошибке>"}`|
+|||
+|**PUT**|`/api/subdivision/1` Метод редактирует подразделение с ID 1 |
+|Входные параметры:|`{"external_id": "1", "name": "Company", "zones_id": "1", "schedules_id": "" }`|
+|Ответ сервера:|`{"status": "success"}`|
+|Ответ ошибки: |`{"success": false, "message": "<сообщение об ошибке>"}`|
+|||
+|**DELETE**|`/api/subdivision/1` Метод удаляет подразделение с ID 1 |
 |Ответ сервера:|`{"status": "success"}`|
 |Ответ ошибки: |`{"success": false, "message": "<сообщение об ошибке>"}`|
 |||
@@ -74,11 +107,7 @@ ctx.Header("IID", config.IID)
 |**GET**|`/api/getEvents?latesttime=1587588178&event=visit_add` Метод возвращает список всех событий от последней временной метки (visit_add - получить проходы, user_add - добавленного пользователя, user_upd - обновление пользователя, user_del - удаление пользователя, subdivision_add - добавлено подразделение, subdivision_upd - изменено подразделение, subdivision_del - удалено подразделение, без фильтра - выводит все события)|
 |Ответ сервера:|`{"data": [{"id": 3,"integration": 1,"event": "visit_add","metadata": "{ \"users_id\": 4, "data": \{ \"temperature\": 37.5, \"zona\": \"Главный вход\" \}\", \"purpose\": \"exit\"}", "created_at": "2020-04-22T20:42:58.623409Z"}],"latesttime": 1587588179 }`|
 |Ответ ошибки: |`{"success": false, "message": "<сообщение об ошибке>"}`|
-|||
-||**Подразделения**|
-|**GET**|`/api/subdivisions` Метод возвращает дерево подразделений|
-|Ответ сервера:|`{"status": "success", "data":[{"id":1,"name":"o.vision","childs":[{"id":2,"name":"Отдел софта","childs":[]}]}]}`|
-|Ответ ошибки: |`{"success": false, "message": "<сообщение об ошибке>"}`|
+
 
 ### Запросы, которые отправляет "Terminal" на интегрированное устройство (требуется реализовать):
 |Метод|Описание|
@@ -97,4 +126,5 @@ ctx.Header("IID", config.IID)
 |Входные параметры удаление пользователя:|  `{"id": 3,"integration": 1,"event": "user_del","metadata": "{ \"id\": 3 }", "created_at": "2020-04-22T20:42:58.623409Z"}`|
 |Ответ сервера:|`{ "status": "success" }`|
 |Ответ ошибки: |`{"success": false, "message": "<сообщение об ошибке>"}`|
+
 
