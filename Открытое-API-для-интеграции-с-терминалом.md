@@ -90,3 +90,8 @@ ctx.Header("IID", config.IID)
 |Ответ сервера:|`{ "status": "success" }`| 
 |Ответ ошибки: |`{"success": false, "message": "<сообщение об ошибке>"}`|
 |||
+|**POST**|`/syncEvent` Запрос передает интегрируемому устройству информацию о событии|
+|Входные параметры инициализации:|  `{"id": 3,"integration": 1,"event": "add_visit","metadata": "{ \"users_id\": 4, "data": \{ \"temperature\": 37.5, \"zona\": \"Главный вход\" \}\", \"purpose\": \"exit\"}", "created_at": "2020-04-22T20:42:58.623409Z"}`|
+|Ответ сервера:|`{ "status": "success" }`|
+|Ответ ошибки: |`{"success": false, "message": "<сообщение об ошибке>"}`|
+
