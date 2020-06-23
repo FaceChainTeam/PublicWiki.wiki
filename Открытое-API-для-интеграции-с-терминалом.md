@@ -49,7 +49,7 @@ ctx.Header("IID", config.IID)
 |--|--|
 |**GET**|`/api/users` Метод возвращает список зарегистрированных пользователей|
 |Входные параметры:|  `page` - страница результатов (по умолчанию 1), `limit` - число записей на странице (по умолчанию 30)|
-|Ответ сервера:|`{"page-information":{"current-page":1,"total-pages":10,"per-page":1000},"data":[{"id":1,"blocked":false,"first_name":"Иван", "last_name": "Иванов", "middle_name": "Иванович", "type_user": "guest",    "blocklistd": false, "phone": "+700000000", "data": {}, "created_at": "2020-04-01 16:05:34", "updated_at": "2020-04-01 16:05:34", "deleted_at": nil=}]}`|
+|Ответ сервера:|`{"pagination":{"current_page":1,"total":10,"per_page":1000},"data":[{"id":1, "external_id": "","blocked":false,"first_name":"Иван", "last_name": "Иванов", "middle_name": "Иванович", "type_user": "guest",    "blocklistd": false, "phone": "+700000000", "data": {}, "created_at": "2020-04-01 16:05:34", "updated_at": "2020-04-01 16:05:34", "deleted_at": nil=}]}`|
 |Ответ ошибки: |`{"success": false, "message": "<сообщение об ошибке>"}`|
 |||
 |**GET**|`/api/users/ids` Метод возвращает список users_id и external_id|
@@ -61,9 +61,9 @@ ctx.Header("IID", config.IID)
 |Ответ сервера:|`{ "status": "success", "data": {"id": 1, "first_name": "Admin", "last_name": "", "middle_name": "", "phone": "", "type_user": "admin", "blocked": false, "blacklisted": false,  "subdivisions": [{ id: 2, name: "o.vision/Отдел продаж"}],"photo": "", "data":{}, "created_at": nil, "updated_at": nil, "deleted_at": nil}}`|
 |Ответ ошибки: |`{"success": false, "message": "<сообщение об ошибке>"}`|
 |||
-|**PUT**|`/api/user/add` Метод добавляет нового пользователя|
+|**POST**|`/api/user/add` Метод добавляет нового пользователя|
 |Входные параметры:|`{"external_id": "1","first_name": "Иван", "last_name": "Иванов", "middle_name": "", "type_user": "admin", "data": {}, "photo": ""}`|
-|Ответ сервера:|`{"status":"success", "data": {"id": 1, "first_name": "Admin", "last_name": "", "middle_name": "", "phone": "", "type_user": "admin", "blocked": false, "blacklisted": false, "subdivisions": [2] "photo": "", "data":{}, "created_at": nil, "updated_at": nil, "deleted_at": nil}}`|
+|Ответ сервера:|`{"status":"success", "data": {"id": 1, "external_id": "1", "first_name": "Admin", "last_name": "", "middle_name": "", "phone": "", "type_user": "admin", "blocked": false, "blacklisted": false, "subdivisions": [2] "photo": "", "data":{}, "created_at": nil, "updated_at": nil, "deleted_at": nil}}`|
 |Ответ ошибки: |`{"success": false, "message": "<сообщение об ошибке>"}`|
 |||
 |**PUT**|`/api/user/1` Метод редактирует пользователя с ID 1 |
@@ -89,9 +89,9 @@ ctx.Header("IID", config.IID)
 |Ответ сервера:|`{ "status": "success", "data": {"id": 1, "parent_id": "", "name": "Company", "zones_id": "1", "schedules_id": "", "created_at": nil }}`|
 |Ответ ошибки: |`{"success": false, "message": "<сообщение об ошибке>"}`|
 |||
-|**PUT**|`/api/subdivision/add` Метод добавляет новое подразделение|
+|**POST**|`/api/subdivision/add` Метод добавляет новое подразделение|
 |Входные параметры:|`{"external_id": "1","name": "Company", "zones_id": "1", "schedules_id": "" }`|
-|Ответ сервера:|`{ "status": "success", "data": {"id": 1, "parent_id": "", "name": "Company", "zones_id": "1", "schedules_id": "", "created_at": nil }}`|
+|Ответ сервера:|`{ "status": "success", "data": {"id": 1, "external_id": "1", "parent_id": "", "name": "Company", "zones_id": "1", "schedules_id": "", "created_at": nil }}`|
 |Ответ ошибки: |`{"success": false, "message": "<сообщение об ошибке>"}`|
 |||
 |**PUT**|`/api/subdivision/1` Метод редактирует подразделение с ID 1 |
