@@ -72,7 +72,7 @@ ctx.Header("IID", config.IID)
 |||
 ||**События**|
 |**GET**|`/api/getEvents?latesttime=1587588178&event=visit_add` Метод возвращает список всех событий от последней временной метки (visit_add - получить проходы, user_add - добавленного пользователя, user_upd - обновление пользователя, user_del - удаление пользователя, subdivision_add - добавлено подразделение, subdivision_upd - изменено подразделение, subdivision_del - удалено подразделение, без фильтра - выводит все события)|
-|Ответ сервера:|`{"data": [{"id": 3,"integration": 1,"event": "add_visit","metadata": "{ \"users_id\": 4, "data": \{ \"temperature\": 37.5, \"zona\": \"Главный вход\" \}\", \"purpose\": \"exit\"}", "created_at": "2020-04-22T20:42:58.623409Z"}],"latesttime": 1587588179 }`|
+|Ответ сервера:|`{"data": [{"id": 3,"integration": 1,"event": "visit_add","metadata": "{ \"users_id\": 4, "data": \{ \"temperature\": 37.5, \"zona\": \"Главный вход\" \}\", \"purpose\": \"exit\"}", "created_at": "2020-04-22T20:42:58.623409Z"}],"latesttime": 1587588179 }`|
 |Ответ ошибки: |`{"success": false, "message": "<сообщение об ошибке>"}`|
 |||
 ||**Подразделения**|
@@ -91,7 +91,10 @@ ctx.Header("IID", config.IID)
 |Ответ ошибки: |`{"success": false, "message": "<сообщение об ошибке>"}`|
 |||
 |**POST**|`/syncEvent` Запрос передает интегрируемому устройству информацию о событии|
-|Входные параметры инициализации:|  `{"id": 3,"integration": 1,"event": "add_visit","metadata": "{ \"users_id\": 4, "data": \{ \"temperature\": 37.5, \"zona\": \"Главный вход\" \}\", \"purpose\": \"exit\"}", "created_at": "2020-04-22T20:42:58.623409Z"}`|
+|Входные параметры:|  `{"id": 3,"integration": 1,"event": "visit_add","metadata": "{ \"users_id\": 4, "data": \{ \"temperature\": 37.5, \"zona\": \"Главный вход\" \}\", \"purpose\": \"exit\"}", "created_at": "2020-04-22T20:42:58.623409Z"}`|
+|Входные параметры добавления пользователя:|  `{"id": 3,"integration": 1,"event": "user_add","metadata": "{ \"id\": 3 }", "created_at": "2020-04-22T20:42:58.623409Z"}`|
+|Входные параметры изменение пользователя:|  `{"id": 3,"integration": 1,"event": "user_upd","metadata": "{ \"id\": 3 }", "created_at": "2020-04-22T20:42:58.623409Z"}`|
+|Входные параметры удаление пользователя:|  `{"id": 3,"integration": 1,"event": "user_del","metadata": "{ \"id\": 3 }", "created_at": "2020-04-22T20:42:58.623409Z"}`|
 |Ответ сервера:|`{ "status": "success" }`|
 |Ответ ошибки: |`{"success": false, "message": "<сообщение об ошибке>"}`|
 
