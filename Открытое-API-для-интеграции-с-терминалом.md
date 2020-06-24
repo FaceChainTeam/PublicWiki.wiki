@@ -3,7 +3,13 @@
 1. Авторизационный токен предоставляется подключаемым сервисом (цифро-символьная строка длиной не менее 10 знаков)
 2. Токен добавляется при регистрации нового подключения, терминал отправляет http запрос по аресу подключаемого сервиса /syncSetings 
 ```
-{ "iid": 1, "terminal_url": "http://192.168.88.163:8080", "sync_key": "dsje876-k879hg-hdj4gh-dsjh45", "action": "init", "settings": "" }
+{ 
+    "iid": 1, 
+    "terminal_url": "http://192.168.88.163:8080", 
+    "sync_key": "dsje876-k879hg-hdj4gh-dsjh45", 
+    "action": "init", 
+    "settings": "" 
+}
 ``` 
 получаем ответ от подключаемого сервиса:
 ```
@@ -15,7 +21,13 @@
 ``` 
 3. Для активации подключения - отправляем аналогичный запрос /syncSetings с настройками:
 ```
-{ "iid": 1, "terminal_url": "http://192.168.88.163:8080", "sync_key": "dsje876-k879hg-hdj4gh-dsjh45", "action": "set", "settings": "[{\"name\":\"url\",\"title\":\"Сервер АРМ Орион Про\",\"type\":\"text\",\"value\":\"127.0.0.1\\\\SQLSERVER2012\"},{\"name\":\"username\",\"title\":\"Логин\",\"type\":\"text\",\"value\":\"sa\"},{\"name\":\"password\",\"title\":\"Пароль\",\"type\":\"password\",\"value\":\"123456\"}]" }
+{ 
+    "iid": 1, 
+    "terminal_url": "http://192.168.88.163:8080", 
+    "sync_key": "dsje876-k879hg-hdj4gh-dsjh45", 
+    "action": "set", 
+    "settings": "[{\"name\":\"url\",\"title\":\"Сервер АРМ Орион Про\",\"type\":\"text\",\"value\":\"127.0.0.1\\\\SQLSERVER2012\"},{\"name\":\"username\",\"title\":\"Логин\",\"type\":\"text\",\"value\":\"sa\"},{\"name\":\"password\",\"title\":\"Пароль\",\"type\":\"password\",\"value\":\"123456\"}]" 
+}
 ``` 
 получаем ответ от сервиса:
 ```
