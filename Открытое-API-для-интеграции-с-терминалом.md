@@ -76,7 +76,7 @@ ctx.Header("IID", config.IID)
 |**POST**|`/api/user/add` Метод добавляет нового пользователя|
 |Входные параметры:|`{"external_id": "1","first_name": "Иван", "last_name": "Иванов", "middle_name": "", "type_user": "admin", "data": {}, "photo": ""}`|
 |Ответ сервера:|`{"status":"success", "data": {"id": 1, "external_id": "1", "first_name": "Admin", "last_name": "", "middle_name": "", "phone": "", "type_user": "admin", "blocked": false, "blacklisted": false, "subdivisions": [2] "photo": "", "data":{}, "created_at": nil, "updated_at": nil, "deleted_at": nil}}`|
-|Ответ ошибки: |`{"success": false, "message": "<сообщение об ошибке>"}`|
+|Ответ ошибки: |`{"success": false, "message": "<сообщение об ошибке>"}` type_user - тип пользователя (guest или employee по умолчанию guest)|
 |||
 |**PUT**|`/api/user/1` Метод редактирует пользователя с ID 1 |
 |Входные параметры:|`{"external_id": "1", "first_name": "Иван", "last_name": "Иванов", "middle_name": "", "type_user": "admin", "data": {}, "photo": ""}`|
@@ -116,7 +116,7 @@ ctx.Header("IID", config.IID)
 |Ответ ошибки: |`{"success": false, "message": "<сообщение об ошибке>"}`|
 |||
 ||**События**|
-|**GET**|`/api/getEvents?latesttime=1587588178&event=visit_add` Метод возвращает список всех событий от последней временной метки (visit_add - получить проходы, user_add - добавленного пользователя, user_upd - обновление пользователя, user_del - удаление пользователя, subdivision_add - добавлено подразделение, subdivision_upd - изменено подразделение, subdivision_del - удалено подразделение, без фильтра - выводит все события. Доступны несколько фильтров одновременно: &event=user_add,user_upd,user_del без пробелов)|
+|**GET**|`/api/getEvents?latesttime=1587588178&event=visit_add` Метод возвращает список всех событий от последней временной метки (`visit_add` - получить проходы, `user_add` - добавленного пользователя, `user_upd` - обновление пользователя, `user_del` - удаление пользователя, `subdivision_add` - добавлено подразделение, `subdivision_upd` - изменено подразделение, `subdivision_del` - удалено подразделение, без фильтра - выводит все события. Доступны несколько фильтров одновременно: `&event=user_add,user_upd,user_del` без пробелов)|
 |Ответ сервера:|`{"data": [{"id": 3,"integration": 1,"event": "visit_add","metadata": "{ \"users_id\": 4, "data": \{ \"temperature\": 37.5, \"zona\": \"Главный вход\" \}\", \"purpose\": \"exit\"}", "created_at": "2020-04-22T20:42:58.623409Z"}],"latesttime": 1587588179 }`|
 |Ответ ошибки: |`{"success": false, "message": "<сообщение об ошибке>"}`|
 
