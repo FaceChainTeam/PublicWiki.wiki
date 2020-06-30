@@ -64,9 +64,9 @@ $headers = ["Authorization" => $authorization, "IID" => $iid, "Content-Type" => 
 ```
 import hmac
 import hashlib
-secret_key = b"NhqPtmdSJYdKjVHjA7PZj4Mge3R5YNiP1e3UZjInClVN65XAbvqqM6A7H5fATj0j"
+secret_key = "NhqPtmdSJYdKjVHjA7PZj4Mge3R5YNiP1e3UZjInClVN65XAbvqqM6A7H5fATj0j"
 synKey = "PtmdSJYdK-jVHjA7PZj-4Mge3R-5YNiP1e-3UZjInCl6"
-total_params = b"{\"synckey\":"+synKey+"}"
+total_params = '{"synckey":"'+synKey+'"}'
 token = hmac.new(secret_key, total_params, hashlib.sha256).hexdigest()
 
 authorization =  f"Bearer {token}"
