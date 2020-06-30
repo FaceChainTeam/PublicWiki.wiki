@@ -69,20 +69,18 @@ synKey = "PtmdSJYdK-jVHjA7PZj-4Mge3R-5YNiP1e-3UZjInCl6"
 total_params = '{"synckey":"'+synKey+'"}'
 token = hmac.new(secret_key, total_params, hashlib.sha256).hexdigest()
 
-```
-#### JS
-```
-let token = crypto.createHmac('sha256', {!! YOUR_SECRET_KEY !!} ).update(JSON.stringify({
-            "synckey" : {!! SYNC_KEY_YOU_GOT_FROM 2 STEP !!}
-        })).digest('hex')
-
-
 authorization =  f"Bearer {token}"
 iid = ... //ID интеграции
 
 headers = {"Authorization": authorization, "IID": iid, "Content-Type": "application/json" }
 ```
 
+#### JS
+```
+let token = crypto.createHmac('sha256', {!! YOUR_SECRET_KEY !!} ).update(JSON.stringify({
+            "synckey" : {!! SYNC_KEY_YOU_GOT_FROM 2 STEP !!}
+        })).digest('hex')
+```
 
 ### методы REST API:
 |Метод|Описание|
