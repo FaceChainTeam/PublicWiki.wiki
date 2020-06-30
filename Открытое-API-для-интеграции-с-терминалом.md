@@ -58,7 +58,7 @@ ctx.Header("IID", config.IID)
 ```
 $token = hash_hmac('sha256', json_encode(["synckey" => $syncKey]), $secretKey);
 $authorization = "Bearer ".$token;
-$headers = ["Authorization" => $authorization, "IID": $iid ];  
+$headers = ["Authorization" => $authorization, "IID" => $iid, "Content-Type" => "application/json" ];  
 ```
 #### Pyton
 ```
@@ -72,7 +72,7 @@ token = hmac.new(secret_key, total_params, hashlib.sha256).hexdigest()
 authorization =  f"Bearer {token}"
 iid = ... //ID интеграции
 
-headers = {"Authorization": authorization, "IID": iid }
+headers = {"Authorization": authorization, "IID": iid, "Content-Type": "application/json" }
 ```
 
 
