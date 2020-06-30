@@ -80,6 +80,12 @@ headers = {"Authorization": authorization, "IID": iid, "Content-Type": "applicat
 let token = crypto.createHmac('sha256', {!! YOUR_SECRET_KEY !!} ).update(JSON.stringify({
             "synckey" : {!! SYNC_KEY_YOU_GOT_FROM 2 STEP !!}
         })).digest('hex')
+
+headers: {
+            'Authorization':  globals.terminalToken,
+            'IID': settings.iid,
+            'Content-Type': 'application/json'
+     }
 ```
 
 ### методы REST API:
