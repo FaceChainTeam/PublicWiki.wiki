@@ -48,7 +48,7 @@
 token := jwt.NewWithClaims(jwt.SigningMethodHS256, jwt.MapClaims{
    "synckey": config.SyncKey,
 })
-tokenString, err := token.SignedString([]byte(key))
+tokenString, err := token.SignedString([]byte(sekretKey))
 
 ctx.Header("Content-Type", "application/json")
 ctx.Header("Authorization", "Bearer "+tokenString)
@@ -56,8 +56,7 @@ ctx.Header("IID", config.IID)
 ```    
 #### PHP
 ```
-$body = json_encode(["synckey"]=> $syncKey
-$token = hash_hmac('sha256', $body, $key)  
+$token = hash_hmac('sha256', json_encode(["synckey"]=> $syncKey), $secretKey)  
 ```
 
 ### методы REST API:
