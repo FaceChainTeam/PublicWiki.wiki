@@ -56,7 +56,7 @@ ctx.Header("IID", config.IID)
 ```    
 #### PHP
 ```
-$token = hash_hmac('sha256', json_encode(["synckey"]=> $syncKey), $secretKey)  
+$token = hash_hmac('sha256', json_encode(["synckey" => $syncKey]), $secretKey)  
 ```
 
 ### методы REST API:
