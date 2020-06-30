@@ -56,8 +56,25 @@ ctx.Header("IID", config.IID)
 ```    
 #### PHP
 ```
-$token = hash_hmac('sha256', json_encode(["synckey" => $syncKey]), $secretKey)  
+$token = hash_hmac('sha256', json_encode(["synckey" => $syncKey]), $secretKey);
+$authorization = "Bearer ".$token;
+$headers = ["Authorization" => $authorization, "IID": $iid ];  
 ```
+#### Pyton
+```
+import hmac
+import hashlib
+secret_key = b"NhqPtmdSJYdKjVHjA7PZj4Mge3R5YNiP1e3UZjInClVN65XAbvqqM6A7H5fATj0j"
+synKey = "PtmdSJYdK-jVHjA7PZj-4Mge3R-5YNiP1e-3UZjInCl6"
+total_params = b"{\"synckey\":"+synKey+"}"
+token = hmac.new(secret_key, total_params, hashlib.sha256).hexdigest()
+
+authorization =  f"Bearer {token}"
+iid = ... //ID интеграции
+
+headers = {"Authorization": authorization, "IID": iid }
+```
+
 
 ### методы REST API:
 |Метод|Описание|
