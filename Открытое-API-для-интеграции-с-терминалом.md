@@ -35,30 +35,40 @@
     "status": "success"
 }
 ```
-### Создание Bearer токена для подключения к терминалу
+### Создание токена для подключения к терминалу
 Чтобы подключиться к терминалу мы используем 3 основных параметров:
-1. Токен авторизации (key)
-2. SyncKey - динамический ключ авторизации, изменяется и передается каждый раз в http запросе /syncSettings
+1. secretKey - Секретный ключ
+2. syncKey - динамический ключ авторизации, уникальная строка ключа каждый раз создается в "терминале" при синхронизации и передается в http запросе /syncSettings
 3. IID - ID интеграции в ПО "Терминал" O.Vision (передается каждый раз в заголовке запроса)
 Смысл авторизации следующий: Терминал генерирует уникальный SyncKey строку, отправляет его и IID в запросе на подключаемый сервис в запросе, а тот создает  Bearer token из SyncKey Шифрованием SHA256 используя токен авторизации.
 
 Пример на языке golang:
 ```
+func CreateTokenMAC(data, key string) string {
+	h := hmac.New(sha256.New, []byte(key))
+
+	// Write Data to it
+	h.Write([]byte(data))
+
+	// Get result and encode as hexadecimal string
+	sha := hex.EncodeToString(h.Sum(nil))
+	return sha
+}
+
 ...
-token := jwt.NewWithClaims(jwt.SigningMethodHS256, jwt.MapClaims{
-   "synckey": config.SyncKey,
-})
-tokenString, err := token.SignedString([]byte(sekretKey))
+secretKey := .... // строка секретного ключа
+syncKey := .... // UID строка 
+tokenString := CreateTokenMAC(syncKey, secretKey)
+IID := .... // ID интеграции в "Терминал"
 
 ctx.Header("Content-Type", "application/json")
-ctx.Header("Authorization", "Bearer "+tokenString)
-ctx.Header("IID", config.IID)
+ctx.Header("Token", tokenString)
+ctx.Header("IID", IID)
 ```    
 #### PHP
 ```
-$token = hash_hmac('sha256', json_encode(["synckey" => $syncKey]), $secretKey);
-$authorization = "Bearer ".$token;
-$headers = ["Authorization" => $authorization, "IID" => $iid, "Content-Type" => "application/json" ];  
+$token = hash_hmac('sha256', $syncKey), $secretKey);
+$headers = ["Token" => $token, "IID" => $iid, "Content-Type" => "application/json" ];  
 ```
 #### Pyton
 ```
@@ -68,11 +78,8 @@ secret_key = bytes("NhqPtmdSJYdKjVHjA7PZj4Mge3R5YNiP1e3UZjInClVN65XAbvqqM6A7H5fA
 synKey = "PtmdSJYdK-jVHjA7PZj-4Mge3R-5YNiP1e-3UZjInCl6"
 total_params = '{"synckey":"'+synKey+'"}'
 token = hmac.new(secret_key, total_params, hashlib.sha256).hexdigest()
-
-authorization =  f"Bearer {token}"
 iid = ... //ID интеграции
-
-headers = {"Authorization": authorization, "IID": iid, "Content-Type": "application/json" }
+headers = {"Token": token, "IID": iid, "Content-Type": "application/json" }
 ```
 
 #### JS
