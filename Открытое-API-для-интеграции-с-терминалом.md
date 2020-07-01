@@ -76,8 +76,7 @@ import hmac
 import hashlib
 secret_key = bytes("NhqPtmdSJYdKjVHjA7PZj4Mge3R5YNiP1e3UZjInClVN65XAbvqqM6A7H5fATj0j", "utf-8")
 synKey = "PtmdSJYdK-jVHjA7PZj-4Mge3R-5YNiP1e-3UZjInCl6"
-total_params = '{"synckey":"'+synKey+'"}'
-token = hmac.new(secret_key, total_params, hashlib.sha256).hexdigest()
+token = hmac.new(secret_key, synKey, hashlib.sha256).hexdigest()
 iid = ... //ID интеграции
 headers = {"Token": token, "IID": iid, "Content-Type": "application/json" }
 ```
