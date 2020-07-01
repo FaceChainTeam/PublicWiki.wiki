@@ -111,6 +111,10 @@ headers: {
 |Ответ сервера:|`{ "status": "success", "data": {"id": 1, "first_name": "Admin", "last_name": "", "middle_name": "", "phone": "", "type_user": "admin", "blocked": false, "blacklisted": false,  "subdivisions": [{ id: 2, name: "o.vision/Отдел продаж"}],"photo": "", "data":{}, "created_at": nil, "updated_at": nil, "deleted_at": nil}}`|
 |Ответ ошибки: |`{"success": false, "message": "<сообщение об ошибке>"}`|
 |||
+|**GET**|`/api/user/ext/1` Метод запрашивает пользователя с externalID 1|
+|Ответ сервера:|`{ "status": "success", "data": {"id": 1, "first_name": "Admin", "last_name": "", "middle_name": "", "phone": "", "type_user": "admin", "blocked": false, "blacklisted": false,  "subdivisions": [{ id: 2, name: "o.vision/Отдел продаж"}],"photo": "", "data":{}, "created_at": nil, "updated_at": nil, "deleted_at": nil}}`|
+|Ответ ошибки: |`{"success": false, "message": "<сообщение об ошибке>"}`|
+|||
 |**POST**|`/api/user/add` Метод добавляет нового пользователя|
 |Входные параметры:|`{"external_id": "1","first_name": "Иван", "last_name": "Иванов", "middle_name": "", "type_user": "admin", "data": {}, "photo": ""}`|
 |Ответ сервера:|`{"status":"success", "data": {"id": 1, "external_id": "1", "first_name": "Admin", "last_name": "", "middle_name": "", "phone": "", "type_user": "admin", "blocked": false, "blacklisted": false, "subdivisions": [2] "photo": "", "data":{}, "created_at": nil, "updated_at": nil, "deleted_at": nil}}`|
@@ -121,7 +125,16 @@ headers: {
 |Ответ сервера:|`{"status":"success"}`|
 |Ответ ошибки: |`{"success": false, "message": "<сообщение об ошибке>"}`|
 |||
+|**PUT**|`/api/user/ext/1` Метод редактирует пользователя с externalID 1 |
+|Входные параметры:|`{"external_id": "1", "first_name": "Иван", "last_name": "Иванов", "middle_name": "", "type_user": "admin", "data": {}, "photo": ""}`|
+|Ответ сервера:|`{"status":"success"}`|
+|Ответ ошибки: |`{"success": false, "message": "<сообщение об ошибке>"}`|
+|||
 |**DELETE**|`/api/user/1` Метод удаляет пользователя с ID 1 |
+|Ответ сервера:|`{"status": "success"}`|
+|Ответ ошибки: |`{"success": false, "message": "<сообщение об ошибке>"}`|
+|||
+|**DELETE**|`/api/user/ext/1` Метод удаляет пользователя с externalID 1 |
 |Ответ сервера:|`{"status": "success"}`|
 |Ответ ошибки: |`{"success": false, "message": "<сообщение об ошибке>"}`|
 |||
@@ -139,6 +152,10 @@ headers: {
 |Ответ сервера:|`{ "status": "success", "data": {"id": 1, "parent_id": "", "name": "Company", "zones_id": "1", "schedules_id": "", "created_at": nil }}`|
 |Ответ ошибки: |`{"success": false, "message": "<сообщение об ошибке>"}`|
 |||
+|**GET**|`/api/subdivision/ext/1` Метод запрашивает подразделение с externalID 1|
+|Ответ сервера:|`{ "status": "success", "data": {"id": 1, "parent_id": "", "name": "Company", "zones_id": "1", "schedules_id": "", "created_at": nil }}`|
+|Ответ ошибки: |`{"success": false, "message": "<сообщение об ошибке>"}`|
+|||
 |**POST**|`/api/subdivision/add` Метод добавляет новое подразделение|
 |Входные параметры:|`{"external_id": "1","name": "Company", "zones_id": "1", "schedules_id": "" }`|
 |Ответ сервера:|`{ "status": "success", "data": {"id": 1, "external_id": "1", "parent_id": "", "name": "Company", "zones_id": "1", "schedules_id": "", "created_at": nil }}`|
@@ -149,7 +166,16 @@ headers: {
 |Ответ сервера:|`{"status": "success"}`|
 |Ответ ошибки: |`{"success": false, "message": "<сообщение об ошибке>"}`|
 |||
+|**PUT**|`/api/subdivision/ext/1` Метод редактирует подразделение с externalID 1 |
+|Входные параметры:|`{"external_id": "1", "name": "Company", "zones_id": "1", "schedules_id": "" }`|
+|Ответ сервера:|`{"status": "success"}`|
+|Ответ ошибки: |`{"success": false, "message": "<сообщение об ошибке>"}`|
+|||
 |**DELETE**|`/api/subdivision/1` Метод удаляет подразделение с ID 1 |
+|Ответ сервера:|`{"status": "success"}`|
+|Ответ ошибки: |`{"success": false, "message": "<сообщение об ошибке>"}`|
+|||
+|**DELETE**|`/api/subdivision/ext/1` Метод удаляет подразделение с externalID 1 |
 |Ответ сервера:|`{"status": "success"}`|
 |Ответ ошибки: |`{"success": false, "message": "<сообщение об ошибке>"}`|
 |||
