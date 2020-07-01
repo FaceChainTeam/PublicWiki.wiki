@@ -83,13 +83,15 @@ headers = {"Token": token, "IID": iid, "Content-Type": "application/json" }
 
 #### JS
 ```
-let token = crypto.createHmac('sha256', {!! YOUR_SECRET_KEY !!} ).update({!! SYNC_KEY_YOU_GOT_FROM 2 STEP !!}).digest('hex')
+let token = crypto.createHmac('sha256', {!! YOUR_SECRET_KEY !!} )
+            .update({!! SYNC_KEY_YOU_GOT_FROM 2 STEP !!}).
+            .digest('hex')
 
 headers: {
             'Token':  token,
             'IID': settings.iid,
             'Content-Type': 'application/json'
-     }
+         }
 ```
 
 ### методы REST API:
