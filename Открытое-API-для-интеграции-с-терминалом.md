@@ -196,7 +196,7 @@ headers: {
 |Ответ ошибки: |`{"success": false, "message": "<сообщение об ошибке>"}`|
 |||
 |**POST**|`/syncEvent` Запрос передает интегрируемому устройству информацию о событии|
-|Входные параметры:|  `{"id": 3,"integration": 1,"event": "visit_add","metadata": "{ \"users_id\": 4, "data": \{ \"temperature\": 37.5, \"zona\": \"Главный вход\" \}\", \"purpose\": \"exit\"}", "created_at": "2020-04-22T20:42:58.623409Z"}`|
+|Входные параметры:|  `{"id": 3,"integration": 1,"event": "visit_add","metadata": "{ \"users_id\": 4, "data": \{ \"temperature\": 37.5, \"zona\": \"Главный вход\" \}\", \"purpose\": \"exit\"}", "synckey": "1c36f982-a86a-4fa5-ae08-cf5a44b0510a","created_at": "2020-04-22T20:42:58.623409Z"}`|
 |Входные параметры добавления пользователя:|  `{"id": 3,"integration": 1,"event": "user_add","metadata": "{ \"id\": 3 }", "created_at": "2020-04-22T20:42:58.623409Z"}`|
 |Входные параметры изменение пользователя:|  `{"id": 3,"integration": 1,"event": "user_upd","metadata": "{ \"id\": 3 }", "created_at": "2020-04-22T20:42:58.623409Z"}`|
 |Входные параметры удаление пользователя:|  `{"id": 3,"integration": 1,"event": "user_del","metadata": "{ \"id\": 3 }", "created_at": "2020-04-22T20:42:58.623409Z"}`|
