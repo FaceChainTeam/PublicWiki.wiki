@@ -115,6 +115,9 @@ headers: {
 |Ответ сервера:|`{ "status": "success", "data": {"id": 1, "first_name": "Admin", "last_name": "", "middle_name": "", "phone": "", "type_user": "admin", "blocked": false, "blacklisted": false,  "subdivisions": [{ id: 2, name: "o.vision/Отдел продаж"}],"photo": "", "data":{}, "created_at": nil, "updated_at": nil, "deleted_at": nil}}`|
 |Ответ ошибки: |`{"success": false, "message": "<сообщение об ошибке>"}`|
 |||
+|**GET**|`/api/user/ext/1/check` Метод проверяет пользователя с externalID 1|
+|Ответ сервера:|`{ "status": "success", "result": 1 }` возвращает 0 если не найден ID пользователя |
+|||
 |**POST**|`/api/user/add` Метод добавляет нового пользователя|
 |Входные параметры:|`{"external_id": "1","first_name": "Иван", "last_name": "Иванов", "middle_name": "", "type_user": "admin", "data": {}, "photo": ""}`|
 |Ответ сервера:|`{"status":"success", "data": {"id": 1, "external_id": "1", "first_name": "Admin", "last_name": "", "middle_name": "", "phone": "", "type_user": "admin", "blocked": false, "blacklisted": false, "subdivisions": [2] "photo": "", "data":{}, "created_at": nil, "updated_at": nil, "deleted_at": nil}}`|
@@ -155,6 +158,9 @@ headers: {
 |**GET**|`/api/subdivision/ext/1` Метод запрашивает подразделение с externalID 1|
 |Ответ сервера:|`{ "status": "success", "data": {"id": 1, "parent_id": "", "name": "Company", "zones_id": "1", "schedules_id": "", "created_at": nil }}`|
 |Ответ ошибки: |`{"success": false, "message": "<сообщение об ошибке>"}`|
+|||
+|**GET**|`/api/subdivision/ext/1/check` Метод проверяет пользователя с externalID 1|
+|Ответ сервера:|`{ "status": "success", "result": 1 }` возвращает 0 если не найден ID пользователя |
 |||
 |**POST**|`/api/subdivision/add` Метод добавляет новое подразделение|
 |Входные параметры:|`{"external_id": "1","name": "Company", "zones_id": "1", "schedules_id": "" }`|
