@@ -116,7 +116,7 @@ headers: {
 |Ответ ошибки: |`{"success": false, "message": "<сообщение об ошибке>"}`|
 |||
 |**GET**|`/api/user/ext/1/check` Метод проверяет пользователя с externalID 1|
-|Ответ сервера:|`{ "status": "success", "result": 1 }` возвращает 0 если не найден ID пользователя |
+|Ответ сервера:|`{ "status": "success", "result": 6 }` возвращает 0 если не найден ID пользователя |
 |||
 |**POST**|`/api/user/add` Метод добавляет нового пользователя|
 |Входные параметры:|`{"external_id": "1","first_name": "Иван", "last_name": "Иванов", "middle_name": "", "type_user": "admin", "data": {}, "photo": ""}`|
@@ -160,7 +160,7 @@ headers: {
 |Ответ ошибки: |`{"success": false, "message": "<сообщение об ошибке>"}`|
 |||
 |**GET**|`/api/subdivision/ext/1/check` Метод проверяет пользователя с externalID 1|
-|Ответ сервера:|`{ "status": "success", "result": 1 }` возвращает 0 если не найден ID пользователя |
+|Ответ сервера:|`{ "status": "success", "result": 14 }` возвращает 0 если не найден ID подразделения |
 |||
 |**POST**|`/api/subdivision/add` Метод добавляет новое подразделение|
 |Входные параметры:|`{"external_id": "1","name": "Company", "zones_id": "1", "schedules_id": "" }`|
