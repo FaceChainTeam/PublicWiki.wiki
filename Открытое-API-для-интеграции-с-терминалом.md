@@ -67,7 +67,7 @@ ctx.Header("IID", IID)
 ```    
 #### PHP
 ```
-$token = hash_hmac('sha256', $syncKey), $secretKey);
+$token = hash_hmac('sha256', $syncKey, $secretKey);
 $headers = ["Token" => $token, "IID" => $iid, "Content-Type" => "application/json" ];  
 ```
 #### Pyton
