@@ -186,8 +186,8 @@ headers: {
 |Ответ ошибки: |`{"success": false, "message": "<сообщение об ошибке>"}`|
 |||
 ||**События**|
-|**GET**|`/api/getEvents?latesttime=1587588178&event=visit_add` Метод возвращает список всех событий от последней временной метки (`visit_add` - получить проходы, `user_add` - добавленного пользователя, `user_upd` - обновление пользователя, `user_del` - удаление пользователя, `subdivision_add` - добавлено подразделение, `subdivision_upd` - изменено подразделение, `subdivision_del` - удалено подразделение, без фильтра - выводит все события. Доступны несколько фильтров одновременно: `&event=user_add,user_upd,user_del` без пробелов)|
-|Ответ сервера:|`{"data": [{"id": 3,"integration": 1,"event": "visit_add","metadata": "{ \"users_id\": 4, "data": \{ \"temperature\": 37.5, \"zona\": \"Главный вход\" \}\", \"purpose\": \"exit\"}", "created_at": "2020-04-22T20:42:58.623409Z"}],"latesttime": 1587588179 }`|
+|**GET**|`/api/getEvents?latestid=1238&event=visit_add&page=1&limit=20` Метод возвращает список всех событий от последней временной метки (`visit_add` - получить проходы, `user_add` - добавленного пользователя, `user_upd` - обновление пользователя, `user_del` - удаление пользователя, `subdivision_add` - добавлено подразделение, `subdivision_upd` - изменено подразделение, `subdivision_del` - удалено подразделение, без фильтра - выводит все события. Доступны несколько фильтров одновременно: `&event=user_add,user_upd,user_del` без пробелов)|
+|Ответ сервера:|`{"data": [{"id": 3,"integration": 1,"event": "visit_add","metadata": "{ \"users_id\": 4, "data": \{ \"temperature\": 37.5, \"zona\": \"Главный вход\" \}\", \"purpose\": \"exit\"}", "created_at": "2020-04-22T20:42:58.623409Z"}],"latesttime": 1587588179, "latestid": 124, "pagination": {"current_page":1,"total":10,"per_page":20}}`|
 |Ответ ошибки: |`{"success": false, "message": "<сообщение об ошибке>"}`|
 
 
