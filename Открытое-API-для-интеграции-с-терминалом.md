@@ -119,7 +119,7 @@ headers: {
 |Ответ сервера:|`{ "status": "success", "result": 6 }` возвращает 0 если не найден ID пользователя |
 |||
 |**POST**|`/api/user/add` Метод добавляет нового пользователя|
-|Входные параметры:|`{"external_id": "1","first_name": "Иван", "last_name": "Иванов", "middle_name": "", "type_user": "admin", "data": {}, "photo": ""}`|
+|Входные параметры:|`{"external_id": "1","first_name": "Иван", "last_name": "Иванов", "middle_name": "", "type_user": "admin", "data": {}, "photo": "", "subdivisions": [1, 2], "cards": [{"name": "card1", "number": "123456"}]}`|
 |Ответ сервера:|`{"status":"success", "data": {"id": 1, "external_id": "1", "first_name": "Admin", "last_name": "", "middle_name": "", "phone": "", "type_user": "admin", "blocked": false, "blacklisted": false, "photo": "", "data":{}, "created_at": nil, "updated_at": nil, "deleted_at": nil}}`|
 |Ответ ошибки: |`{"success": false, "message": "<сообщение об ошибке>"}` type_user - тип пользователя (guest или employee по умолчанию guest)|
 |||
