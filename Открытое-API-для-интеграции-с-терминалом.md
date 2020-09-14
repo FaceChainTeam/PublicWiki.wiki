@@ -99,7 +99,7 @@ headers: {
 |--|--|
 |**GET**|`/api/users` Метод возвращает список зарегистрированных пользователей|
 |Входные параметры:|  `page` - страница результатов (по умолчанию 1), `limit` - число записей на странице (по умолчанию 30)|
-|Ответ сервера:|`{"pagination":{"current_page":1,"total":10,"per_page":1000},"data":[{"id":1, "external_id": "","blocked":false,"first_name":"Иван", "last_name": "Иванов", "middle_name": "Иванович", "type_user": "guest",    "blocklistd": false, "phone": "+700000000", "data": {}, "created_at": "2020-04-01 16:05:34", "updated_at": "2020-04-01 16:05:34", "deleted_at": nil=}]}`|
+|Ответ сервера:|`{"pagination":{"current_page":1,"total":10,"per_page":1000},"data":[{"id":1, "external_id": "","blocked":false,"first_name":"Иван", "last_name": "Иванов", "middle_name": "Иванович", "type_user": "guest", "blocked": false,   "blocklisted": false, "phone": "700000000", "data": {}, "subdivisions": [1,2], "cards": [{"name": "card1", "number": "123456"}], "created_at": "2020-04-01 16:05:34", "updated_at": "2020-04-01 16:05:34", "deleted_at": nil=}]}`|
 |Ответ ошибки: |`{"success": false, "message": "<сообщение об ошибке>"}`|
 |||
 |**GET**|`/api/users/ids` Метод возвращает список users_id и external_id|
