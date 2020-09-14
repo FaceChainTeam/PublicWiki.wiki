@@ -99,7 +99,7 @@ headers: {
 |--|--|
 |**GET**|`/api/users` Метод возвращает список зарегистрированных пользователей|
 |Входные параметры:|  `page` - страница результатов (по умолчанию 1), `limit` - число записей на странице (по умолчанию 30)|
-|Ответ сервера:|`{"pagination":{"current_page":1,"total":10,"per_page":1000},"data":[{"id":1, "external_id": "","blocked":false,"first_name":"Иван", "last_name": "Иванов", "middle_name": "Иванович", "type_user": "guest", "blocked": false,   "blocklisted": false, "phone": "700000000", "data": {}, "subdivisions": [1,2], "cards": [{"name": "card1", "number": "123456"}], "created_at": "2020-04-01 16:05:34", "updated_at": "2020-04-01 16:05:34", "deleted_at": nil=}]}`|
+|Ответ сервера:|`{"pagination":{"current_page":1,"total":10,"per_page":1000},"data":[{"id":1, "external_id": "","blocked":false,"first_name":"Иван", "last_name": "Иванов", "middle_name": "Иванович", "type_user": "guest", "blocked": false,   "blocklisted": false, "phone": "700000000", "data": {}, "created_at": "2020-04-01 16:05:34", "updated_at": "2020-04-01 16:05:34", "deleted_at": nil=}]}`|
 |Ответ ошибки: |`{"success": false, "message": "<сообщение об ошибке>"}`|
 |||
 |**GET**|`/api/users/ids` Метод возвращает список users_id и external_id|
@@ -108,11 +108,11 @@ headers: {
 |Ответ ошибки: |`{"success": false, "message": "<сообщение об ошибке>"}`|
 |||
 |**GET**|`/api/user/1` Метод запрашивает пользователя с ID 1|
-|Ответ сервера:|`{ "status": "success", "data": {"id": 1, "first_name": "Admin", "last_name": "", "middle_name": "", "phone": "", "type_user": "admin", "blocked": false, "blacklisted": false,  "subdivisions": [{ id: 2, name: "o.vision/Отдел продаж"}],"photo": "", "data":{}, "created_at": nil, "updated_at": nil, "deleted_at": nil}}`|
+|Ответ сервера:|`{ "status": "success", "data": {"id": 1, "external_id":"", "first_name": "Admin", "last_name": "", "middle_name": "", "phone": "70000000000", "type_user": "admin", "blocked": false, "blacklisted": false,"photo": "", "data":{},"subdivisions": [{ id: 2, name: "o.vision/Отдел продаж"}], "cards": [{"name": "card1", "number": "123456"}], "deleted": false}}`|
 |Ответ ошибки: |`{"success": false, "message": "<сообщение об ошибке>"}`|
 |||
 |**GET**|`/api/user/ext/1` Метод запрашивает пользователя с externalID 1|
-|Ответ сервера:|`{ "status": "success", "data": {"id": 1, "first_name": "Admin", "last_name": "", "middle_name": "", "phone": "", "type_user": "admin", "blocked": false, "blacklisted": false,  "subdivisions": [{ id: 2, name: "o.vision/Отдел продаж"}],"photo": "", "data":{}, "created_at": nil, "updated_at": nil, "deleted_at": nil}}`|
+|Ответ сервера:|`{ "status": "success", "data": {"id": 1, "first_name": "Admin", "last_name": "", "middle_name": "", "phone": "", "type_user": "admin", "blocked": false, "blacklisted": false, "photo": "", "data":{}, "subdivisions": [{ id: 2, name: "o.vision/Отдел продаж"}], "cards": [{"name": "card1", "number": "123456"}], "deleted": false}}`|
 |Ответ ошибки: |`{"success": false, "message": "<сообщение об ошибке>"}`|
 |||
 |**GET**|`/api/user/ext/1/check` Метод проверяет пользователя с externalID 1|
@@ -120,16 +120,16 @@ headers: {
 |||
 |**POST**|`/api/user/add` Метод добавляет нового пользователя|
 |Входные параметры:|`{"external_id": "1","first_name": "Иван", "last_name": "Иванов", "middle_name": "", "type_user": "admin", "data": {}, "photo": ""}`|
-|Ответ сервера:|`{"status":"success", "data": {"id": 1, "external_id": "1", "first_name": "Admin", "last_name": "", "middle_name": "", "phone": "", "type_user": "admin", "blocked": false, "blacklisted": false, "subdivisions": [2] "photo": "", "data":{}, "created_at": nil, "updated_at": nil, "deleted_at": nil}}`|
+|Ответ сервера:|`{"status":"success", "data": {"id": 1, "external_id": "1", "first_name": "Admin", "last_name": "", "middle_name": "", "phone": "", "type_user": "admin", "blocked": false, "blacklisted": false, "photo": "", "data":{}, "created_at": nil, "updated_at": nil, "deleted_at": nil}}`|
 |Ответ ошибки: |`{"success": false, "message": "<сообщение об ошибке>"}` type_user - тип пользователя (guest или employee по умолчанию guest)|
 |||
 |**PUT**|`/api/user/1` Метод редактирует пользователя с ID 1 |
-|Входные параметры:|`{"external_id": "1", "first_name": "Иван", "last_name": "Иванов", "middle_name": "", "type_user": "admin", "data": {}, "photo": ""}`|
+|Входные параметры:|`{"external_id": "1", "first_name": "Иван", "last_name": "Иванов", "middle_name": "", "type_user": "admin", "data": {}, "photo": "", "subdivisions": [1, 2], "cards": [{"name": "card1", "number": "123456"}]}`|
 |Ответ сервера:|`{"status":"success"}`|
 |Ответ ошибки: |`{"success": false, "message": "<сообщение об ошибке>"}`|
 |||
 |**PUT**|`/api/user/ext/1` Метод редактирует пользователя с externalID 1 |
-|Входные параметры:|`{"external_id": "1", "first_name": "Иван", "last_name": "Иванов", "middle_name": "", "type_user": "admin", "data": {}, "photo": ""}`|
+|Входные параметры:|`{"external_id": "1", "first_name": "Иван", "last_name": "Иванов", "middle_name": "", "type_user": "admin", "data": {}, "photo": "", "subdivisions": [1, 2], "cards": [{"name": "card1", "number": "123456"}]}`|
 |Ответ сервера:|`{"status":"success"}`|
 |Ответ ошибки: |`{"success": false, "message": "<сообщение об ошибке>"}`|
 |||
