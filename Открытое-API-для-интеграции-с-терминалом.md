@@ -162,18 +162,18 @@ headers: {
 |**GET**|`/api/subdivision/ext/1/check` Метод проверяет пользователя с externalID 1|
 |Ответ сервера:|`{ "status": "success", "result": 14 }` возвращает 0 если не найден ID подразделения |
 |||
-|**POST**|`/api/subdivision/add` Метод добавляет новое подразделение|
-|Входные параметры:|`{"external_id": "1","name": "Company", "zones_id": "1", "schedules_id": "" }`|
+|**POST**|`/api/subdivision/add` Метод добавляет новое подразделение (parent_id - внутренний ID родителя)|
+|Входные параметры:|`{"external_id": "1","parent_id": "","name": "Company", "zones_id": "1", "schedules_id": "" }`|
 |Ответ сервера:|`{ "status": "success", "data": {"id": 1, "external_id": "1", "parent_id": "", "name": "Company", "zones_id": "1", "schedules_id": "", "created_at": nil }}`|
 |Ответ ошибки: |`{"success": false, "message": "<сообщение об ошибке>"}`|
 |||
-|**PUT**|`/api/subdivision/1` Метод редактирует подразделение с ID 1 |
-|Входные параметры:|`{"external_id": "1", "name": "Company", "zones_id": "1", "schedules_id": "" }`|
+|**PUT**|`/api/subdivision/1` Метод редактирует подразделение с ID 1 (parent_id - внутренний ID родителя)|
+|Входные параметры:|`{"external_id": "1", "parent_id": "", "name": "Company", "zones_id": "1", "schedules_id": "" }`|
 |Ответ сервера:|`{"status": "success"}`|
 |Ответ ошибки: |`{"success": false, "message": "<сообщение об ошибке>"}`|
 |||
-|**PUT**|`/api/subdivision/ext/1` Метод редактирует подразделение с externalID 1 |
-|Входные параметры:|`{"external_id": "1", "name": "Company", "zones_id": "1", "schedules_id": "" }`|
+|**PUT**|`/api/subdivision/ext/1` Метод редактирует подразделение с externalID 1 (parent_id - внутренний ID родителя)|
+|Входные параметры:|`{"external_id": "1", "parent_id": "","name": "Company", "zones_id": "1", "schedules_id": "" }`|
 |Ответ сервера:|`{"status": "success"}`|
 |Ответ ошибки: |`{"success": false, "message": "<сообщение об ошибке>"}`|
 |||
