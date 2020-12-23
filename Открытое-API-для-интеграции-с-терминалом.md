@@ -124,12 +124,12 @@ headers: {
 |Ответ ошибки: |`{"success": false, "message": "<сообщение об ошибке>"}` type_user - тип пользователя (guest или employee по умолчанию guest)|
 |||
 |**PUT**|`/api/user/1` Метод редактирует пользователя с ID 1 |
-|Входные параметры:|`{"external_id": "1", "first_name": "Иван", "last_name": "Иванов", "middle_name": "", "type_user": "admin", "data": {}, "photo": "", "subdivisions": [1, 2], "cards": [{"name": "card1", "number": "123456"}]}`|
+|Входные параметры:|`{"external_id": "1", "first_name": "Иван", "last_name": "Иванов", "middle_name": "", "type_user": "admin", "data": {}, "photo_url": "", "photo_encrypted": "","subdivisions": [1, 2], "cards": [{"name": "card1", "number": "123456"}]}`|
 |Ответ сервера:|`{"status":"success"}`|
 |Ответ ошибки: |`{"success": false, "message": "<сообщение об ошибке>"}`|
 |||
 |**PUT**|`/api/user/ext/1` Метод редактирует пользователя с externalID 1 |
-|Входные параметры:|`{"external_id": "1", "first_name": "Иван", "last_name": "Иванов", "middle_name": "", "type_user": "admin", "data": {}, "photo": "", "subdivisions": [1, 2], "cards": [{"name": "card1", "number": "123456"}]}`|
+|Входные параметры:|`{"external_id": "1", "first_name": "Иван", "last_name": "Иванов", "middle_name": "", "type_user": "admin", "data": {}, "photo_url": "", "photo_encrypted": "", "subdivisions": [1, 2], "cards": [{"name": "card1", "number": "123456"}]}`|
 |Ответ сервера:|`{"status":"success"}`|
 |Ответ ошибки: |`{"success": false, "message": "<сообщение об ошибке>"}`|
 |||
