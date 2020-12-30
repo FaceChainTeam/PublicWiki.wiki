@@ -104,7 +104,7 @@ headers: {
 |||
 |**GET**|`/api/users/ids` Метод возвращает список users_id и external_id|
 |Входные параметры:|  `page` - страница результатов (по умолчанию 1), `limit` - число записей на странице (по умолчанию 10000)|
-|Ответ сервера:|`{"pagination":{"current_page":1,"total":10,"per_page":1000},"data":[{"users_id":2,"external_id": "1"},{"users_id":3,"external_id": "2"}]}`|
+|Ответ сервера:|`{"pagination":{"current_page":1,"total":10,"per_page":1000},"data":[{"users_id":2,"external_id": "1"},{"users_id":3,"external_id": "2", "last_updated": "2020-12-17 14:22:37"}]}`|
 |Ответ ошибки: |`{"success": false, "message": "<сообщение об ошибке>"}`|
 |||
 |**GET**|`/api/user/1` Метод запрашивает пользователя с ID 1|
@@ -112,15 +112,15 @@ headers: {
 |Ответ ошибки: |`{"success": false, "message": "<сообщение об ошибке>"}`|
 |||
 |**GET**|`/api/user/ext/1` Метод запрашивает пользователя с externalID 1|
-|Ответ сервера:|`{ "status": "success", "data": {"id": 1, "first_name": "Admin", "last_name": "", "middle_name": "", "phone": "", "type_user": "admin", "blocked": false, "blacklisted": false, "photo": "", "data":{}, "subdivisions": [{ id: 2, name: "o.vision/Отдел продаж"}], "cards": [{"name": "card1", "number": "123456"}], "deleted": false}}`|
+|Ответ сервера:|`{ "status": "success", "data": {"id": 1, "first_name": "Имя", "last_name": "Фамилия", "middle_name": "Отчество", "phone": "", "type_user": "employee", "blocked": false, "blacklisted": false, "photo": "имя_фото.jpg", "data":{}, "subdivisions": [{ id: 2, name: "o.vision/Отдел продаж","access": "<строка JSON доступ по времени>"}], "cards": [{"name": "card1", "number": "123456"}], "deleted": false}}`|
 |Ответ ошибки: |`{"success": false, "message": "<сообщение об ошибке>"}`|
 |||
 |**GET**|`/api/user/ext/1/check` Метод проверяет пользователя с externalID 1|
 |Ответ сервера:|`{ "status": "success", "result": 6 }` возвращает 0 если не найден ID пользователя |
 |||
-|**POST**|`/api/user/add` Метод добавляет нового пользователя|
-|Входные параметры:|`{"external_id": "1","first_name": "Иван", "last_name": "Иванов", "middle_name": "", "type_user": "admin", "data": {}, "photo": "", "subdivisions": [1, 2], "cards": [{"name": "card1", "number": "123456"}]}`|
-|Ответ сервера:|`{"status":"success", "data": {"id": 1, "external_id": "1", "first_name": "Admin", "last_name": "", "middle_name": "", "phone": "", "type_user": "admin", "blocked": false, "blacklisted": false, "photo": "", "data":{}, "created_at": nil, "updated_at": nil, "deleted_at": nil}}`|
+|**POST**|`/api/user/add` Метод добавляет нового пользователя (PhotoEncrypted - фото в формате base64, photo_url - url фото)|
+|Входные параметры:|`{"external_id": "1","first_name": "Иван", "last_name": "Иванов", "middle_name": "", "type_user": "employee", "data": {}, "photo_url": "", "PhotoEncrypted": "<base64>", "subdivisions": [1, 2], "access": [{ id: 2, name: "o.vision/Отдел продаж","access": "<строка JSON доступ по времени>"}], "cards": [{"name": "card1", "number": "123456"}]}`|
+|Ответ сервера:|`{"status":"success", "data": {"id": 1, "external_id": "1", "first_name": "Admin", "last_name": "", "middle_name": "", "phone": "", "type_user": "employee", "blocked": false, "blacklisted": false, "photo": "имя_фото.jpg", "data":{}, "created_at": nil, "updated_at": nil, "deleted_at": nil}}`|
 |Ответ ошибки: |`{"success": false, "message": "<сообщение об ошибке>"}` type_user - тип пользователя (guest или employee по умолчанию guest)|
 |||
 |**PUT**|`/api/user/1` Метод редактирует пользователя с ID 1 |
@@ -205,8 +205,8 @@ headers: {
 ### Запросы, которые отправляет "Terminal" на интегрированное устройство (требуется реализовать на интегрируемом устройстве):
 |Метод|Описание|
 |--|--|
-|**POST**|`/syncSettings` Метод передает запрос 2 раза, 1. - инициализация соединения, 2. - передача ключа синхронизации и запуск интеграции|
-|Входные параметры инициализации:|  `{"iid": 1, "terminal_url": "http://192.168.1.36:8080", "sync_key": "1c36f982-a86a-4fa5-ae08-cf5a84b05108", "action": "init", "settings": "[]"}`  iid номер интеграции в Terminal|
+|**POST**|`/syncSettings` Метод передает запрос 2 раза, 1. - инициализация соединения, 2. - передача ключа синхронизации и запуск интеграции при значении enable=true |
+|Входные параметры инициализации:|  `{"iid": 1, "terminal_url": "http://192.168.1.36:8080", "sync_key": "1c36f982-a86a-4fa5-ae08-cf5a84b05108", "action": "init", "enable": false, "settings": "[]"}`  iid номер интеграции в Terminal|
 |Ответ сервера:|`{ "status": "success", "message": "","result": "[{\"name\":\"url\",\"title\":\"Сервер АРМ Орион Про\",\"type\":\"text\",\"value\":\"127.0.0.1\\\\SQLSERVER2012\"},{\"name\":\"username\",\"title\":\"Логин\",\"type\":\"text\",\"value\":\"sa\"},{\"name\":\"password\",\"title\":\"Пароль\",\"type\":\"password\",\"value\":\"123456\"}]" }`|
 |Входные параметры запуска:|  `{"iid":80, "terminal_url":"http://192.168.1.114:8080", "sync_key":"920bbaf8-5437-4faa-a7ad-fecf964eeb71", "action":"set", "settings":"[ { \"name\":\"url\", \"title\":\"Сервер облачной синхронизации\", \"type\":\"text\", \"value\":\"127.0.0.1\" }, { \"name\":\"port\", \"title\":\"Порт сервера облачной синхронизации\", \"type\":\"text\", \"value\":\"8080\" }, { \"name\":\"syncUserName\", \"title\":\"Логин\", \"type\":\"text\", \"value\":\"company\" }, { \"name\":\"syncPassword\", \"title\":\"Пароль\", \"type\":\"password\", \"value\":\"123456\" } ]" }`  iid номер интеграции в Terminal|
 |Ответ сервера:|`{ "status": "success" }`| 
