@@ -119,7 +119,7 @@ headers: {
 |Ответ сервера:|`{ "status": "success", "result": 6 }` возвращает 0 если не найден ID пользователя |
 |||
 |**POST**|`/api/user/add` Метод добавляет нового пользователя (PhotoEncrypted - фото в формате base64, photo_url - url фото)|
-|Входные параметры:|`{"external_id": "1","first_name": "Иван", "last_name": "Иванов", "middle_name": "", "type_user": "employee", "data": {}, "photo_url": "", "PhotoEncrypted": "<base64>", "subdivisions": [1, 2], "access": [{ id: 2, name: "o.vision/Отдел продаж","access": "<строка JSON доступ по времени>"}], "cards": [{"name": "card1", "number": "123456"}]}`|
+|Входные параметры:|`{"external_id": "1","first_name": "Иван", "last_name": "Иванов", "middle_name": "", "type_user": "employee", "data": {}, "photo_url": "", "photo_encrypted": "<base64>", "subdivisions": [1, 2], "access": [{ id: 2, name: "o.vision/Отдел продаж","access": "<строка JSON доступ по времени>"}], "cards": [{"name": "card1", "number": "123456"}]}`|
 |Ответ сервера:|`{"status":"success", "data": {"id": 1, "external_id": "1", "first_name": "Admin", "last_name": "", "middle_name": "", "phone": "", "type_user": "employee", "blocked": false, "blacklisted": false, "photo": "имя_фото.jpg", "data":{}, "created_at": nil, "updated_at": nil, "deleted_at": nil}}`|
 |Ответ ошибки: |`{"success": false, "message": "<сообщение об ошибке>"}` type_user - тип пользователя (guest или employee по умолчанию guest)|
 |||
