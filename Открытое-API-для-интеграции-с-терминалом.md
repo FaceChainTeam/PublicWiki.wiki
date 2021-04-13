@@ -117,5 +117,5 @@ headers: {
 
 ## Настройка подключения
 
-
+![](https://github.com/FaceChainTeam/PublicWiki/blob/master/img/integration.png)
 
