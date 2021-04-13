@@ -94,29 +94,11 @@ headers: {
          }
 ```
 
-### методы REST API со стороны терминала: [Ссылка на файл yaml](https://github.com/FaceChainTeam/PublicWiki/blob/master/docs/terminalapi.yaml)
-### Методы REST API со стороны интегратора: [Ссылка на файл yaml](https://github.com/FaceChainTeam/PublicWiki/blob/master/docs/integratorapi.yaml)
+### методы REST API терминала: [Ссылка на файл yaml](https://github.com/FaceChainTeam/PublicWiki/blob/master/docs/terminalapi.yaml)
+### методы REST API подключаемого ресурса: [Ссылка на файл yaml](https://github.com/FaceChainTeam/PublicWiki/blob/master/docs/integratorapi.yaml)
+
 Для просмотра файла API используйте [https://editor.swagger.io/](https://editor.swagger.io/)
 
-
-
-### Запросы, которые отправляет "Terminal" на интегрированное устройство (требуется реализовать на интегрируемом устройстве):
-|Метод|Описание|
-|--|--|
-|**POST**|`/syncSettings` Метод передает запрос 2 раза, 1. - инициализация соединения, 2. - передача ключа синхронизации и запуск интеграции при значении enable=true |
-|Входные параметры инициализации:|  `{"iid": 1, "terminal_url": "http://192.168.1.36:8080", "sync_key": "1c36f982-a86a-4fa5-ae08-cf5a84b05108", "action": "init", "enable": false, "settings": "[]"}`  iid номер интеграции в Terminal|
-|Ответ сервера:|`{ "status": "success", "message": "","result": "[{\"name\":\"url\",\"title\":\"Сервер АРМ Орион Про\",\"type\":\"text\",\"value\":\"127.0.0.1\\\\SQLSERVER2012\"},{\"name\":\"username\",\"title\":\"Логин\",\"type\":\"text\",\"value\":\"sa\"},{\"name\":\"password\",\"title\":\"Пароль\",\"type\":\"password\",\"value\":\"123456\"}]" }`|
-|Входные параметры запуска:|  `{"iid":80, "terminal_url":"http://192.168.1.114:8080", "sync_key":"920bbaf8-5437-4faa-a7ad-fecf964eeb71", "action":"set", "settings":"[ { \"name\":\"url\", \"title\":\"Сервер облачной синхронизации\", \"type\":\"text\", \"value\":\"127.0.0.1\" }, { \"name\":\"port\", \"title\":\"Порт сервера облачной синхронизации\", \"type\":\"text\", \"value\":\"8080\" }, { \"name\":\"syncUserName\", \"title\":\"Логин\", \"type\":\"text\", \"value\":\"company\" }, { \"name\":\"syncPassword\", \"title\":\"Пароль\", \"type\":\"password\", \"value\":\"123456\" } ]" }`  iid номер интеграции в Terminal|
-|Ответ сервера:|`{ "status": "success" }`| 
-|Ответ ошибки: |`{"success": false, "message": "<сообщение об ошибке>"}`|
-|||
-|**POST**|`/syncEvent` Запрос передает интегрируемому устройству информацию о событии|
-|Входные параметры:|  `{"id": 3,"integration": 1,"event": "visit_add","metadata": "{ \"users_id\": 4, "data": \{ \"temperature\": 37.5, \"zona\": \"Главный вход\" \}\", \"purpose\": \"exit\"}", "synckey": "1c36f982-a86a-4fa5-ae08-cf5a44b0510a","created_at": "2020-04-22T20:42:58.623409Z"}`|
-|Входные параметры добавления пользователя:|  `{"id": 3,"integration": 1,"event": "user_add","metadata": "{ \"id\": 3, \"external_id\": "2345" }", "created_at": "2020-04-22T20:42:58.623409Z"}`|
-|Входные параметры изменение пользователя:|  `{"id": 3,"integration": 1,"event": "user_upd","metadata": "{ \"id\": 3, \"external_id\": "2345" }", "created_at": "2020-04-22T20:42:58.623409Z"}`|
-|Входные параметры удаление пользователя:|  `{"id": 3,"integration": 1,"event": "user_del","metadata": "{ \"id\": 3, \"external_id\": "2345" }", "created_at": "2020-04-22T20:42:58.623409Z"}`|
-|Ответ сервера:|`{ "status": "success" }`|
-|Ответ ошибки: |`{"success": false, "message": "<сообщение об ошибке>"}`|
 
 ## Настройка подключения
 * Подключение - адрес и порт интегрируемого ресурса
