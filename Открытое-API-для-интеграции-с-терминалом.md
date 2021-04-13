@@ -94,7 +94,7 @@ headers: {
          }
 ```
 
-### методы REST API: 
+### методы REST API: [Ссылка на API](https://github.com/FaceChainTeam/PublicWiki/blob/master/docs/terminalapi.yaml)
 
 
 ### Запросы, которые отправляет "Terminal" на интегрированное устройство (требуется реализовать на интегрируемом устройстве):
