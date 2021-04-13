@@ -94,8 +94,11 @@ headers: {
          }
 ```
 
-### методы REST API: [Ссылка на файл yaml](https://github.com/FaceChainTeam/PublicWiki/blob/master/docs/terminalapi.yaml)
+### методы REST API со стороны терминала: [Ссылка на файл yaml](https://github.com/FaceChainTeam/PublicWiki/blob/master/docs/terminalapi.yaml)
+### Методы REST API со стороны интегратора: [Ссылка на файл yaml](https://github.com/FaceChainTeam/PublicWiki/blob/master/docs/integratorapi.yaml)
 Для просмотра файла API используйте [https://editor.swagger.io/](https://editor.swagger.io/)
+
+
 
 ### Запросы, которые отправляет "Terminal" на интегрированное устройство (требуется реализовать на интегрируемом устройстве):
 |Метод|Описание|
