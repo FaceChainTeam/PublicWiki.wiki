@@ -1,40 +1,58 @@
+### Инициализация интеграционного модуля
+Программа, осуществляющая интеграцию должна реализовать метод `GET` для endpoint `/plugins`
+Данный endpoint возвращает список строк, идентифицирующие возможные интеграции, реализуемые программой.
+В общем случае, ответ в формате `JSON` должен выглядить как:
+```
+{
+    "status": {"code": 0, "message": "success"},
+    "data": ["YourCustomIntegration1", "AnotherCustomIntegration2"]
+}
+```
+Терминал вернет строку-идентификатор выбранной интеграции в поле `target` при попытке инициализации соединения (см. ниже)
+
 ### Событийная двухсторонняя интеграция
 #### Авторизация
 1. Авторизационный токен предоставляется подключаемым сервисом (цифро-символьная строка длиной не менее 10 знаков)
-2. Токен добавляется при регистрации нового подключения, терминал отправляет http запрос по аресу подключаемого сервиса /syncSettings 
+2. Токен добавляется при регистрации нового подключения, терминал отправляет `http` запрос по аресу подключаемого сервиса `/syncSettings` 
 ```
 { 
     "iid": 1, 
+    "target": "YourCustomIntegration1", 
     "terminal_url": "http://192.168.88.163:8080", 
     "sync_key": "dsje876-k879hg-hdj4gh-dsjh45", 
     "action": "init", 
+    "enable": "true",
+    "version": "2.0",
     "settings": "" 
 }
 ``` 
-получаем ответ от подключаемого сервиса:
+терминал получает ответ от подключаемого сервиса (интеграции):
 ```
 {
-    "status": "success",
-    "message": "",
-    "result": "[{\"name\":\"url\",\"title\":\"Сервер АРМ Орион Про\",\"type\":\"text\",\"value\":\"127.0.0.1\\\\SQLSERVER2012\"},{\"name\":\"username\",\"title\":\"Логин\",\"type\":\"text\",\"value\":\"sa\"},{\"name\":\"password\",\"title\":\"Пароль\",\"type\":\"password\",\"value\":\"123456\"}]"
+    "status": {"code":0, "message": "success"},
+    "data": "[{\"name\":\"url\",\"title\":\"Адрес БД АРМ Орион Про\",\"type\":\"text\",\"value\":\"127.0.0.1\\\\SQLSERVER2012\"},{\"name\":\"username\",\"title\":\"Логин\",\"type\":\"text\",\"value\":\"sa\"},{\"name\":\"password\",\"title\":\"Пароль\",\"type\":\"password\",\"value\":\"123456\"}]"
 }
 ``` 
-3. Для активации подключения - отправляем аналогичный запрос /syncSettings с настройками:
+3. Для активации подключения, терминал отправляет аналогичный запрос /syncSettings с настройками (обратите внимание на значение поля `action`):
 ```
 { 
     "iid": 1, 
+    "target": "YourCustomIntegration1", 
     "terminal_url": "http://192.168.88.163:8080", 
     "sync_key": "dsje876-k879hg-hdj4gh-dsjh45", 
+    "enable": "true",
     "action": "set", 
     "settings": "[{\"name\":\"url\",\"title\":\"Сервер АРМ Орион Про\",\"type\":\"text\",\"value\":\"127.0.0.1\\\\SQLSERVER2012\"},{\"name\":\"username\",\"title\":\"Логин\",\"type\":\"text\",\"value\":\"sa\"},{\"name\":\"password\",\"title\":\"Пароль\",\"type\":\"password\",\"value\":\"123456\"}]" 
 }
 ``` 
-получаем ответ от сервиса:
+и получает ответ от сервиса:
 ```
 {
-    "status": "success"
+    "status": {"code":0, "message": "success"}
 }
 ```
+При этом, значение поля `enable` отправляемого в модуль интеграции запроса указывает на статус работы интеграции. В том случае, если оно равно `true` -- модуль должен начать работу по синхронизации данных, иначе -- остановить синхронизацию.
+
 ### Создание токена для подключения к терминалу
 Чтобы подключиться к терминалу мы используем 3 основных параметров:
 1. secretKey - Секретный ключ
@@ -94,7 +112,7 @@ headers: {
          }
 ```
 
-### методы REST API терминала: [Ссылка на файл yaml](https://github.com/FaceChainTeam/PublicWiki/blob/master/docs/terminalapi.yaml)
+### методы REST API терминала: [Ссылка на файл yaml](https://github.com/FaceChainTeam/PublicWiki/blob/master/docs/terminalapi_v3.yaml)
 ### методы REST API подключаемого ресурса: [Ссылка на файл yaml](https://github.com/FaceChainTeam/PublicWiki/blob/master/docs/integratorapi.yaml)
 
 Для просмотра файла API используйте [https://editor.swagger.io/](https://editor.swagger.io/)
