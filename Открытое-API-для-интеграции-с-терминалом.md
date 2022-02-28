@@ -51,7 +51,7 @@
     "status": {"code":0, "message": "success"}
 }
 ```
-При этом, значение поля `enable` отправляемого в модуль интеграции запроса указывает на статус работы интеграции. В том случае, если оно равно `true` -- модуль должен начать работу по синхронизации данных, иначе -- остановить синхронизацию.
+При этом, значение поля `enable` отправляемого в модуль интеграции запроса указывает на статус работы интеграции. В том случае, если оно равно `true`&nbsp;&mdash;  модуль должен начать работу по синхронизации данных, иначе&nbsp;&mdash; остановить синхронизацию.
 
 ### Создание токена для подключения к терминалу
 Чтобы подключиться к терминалу мы используем 3 основных параметров:
@@ -112,8 +112,8 @@ headers: {
          }
 ```
 
-### методы REST API терминала: [Ссылка на файл yaml](https://github.com/FaceChainTeam/PublicWiki/blob/master/docs/terminalapi_v3.yaml)
-### методы REST API подключаемого ресурса: [Ссылка на файл yaml](https://github.com/FaceChainTeam/PublicWiki/blob/master/docs/integratorapi.yaml)
+### методы REST API терминала: [Ссылка на файл yaml](https://github.com/FaceChainTeam/PublicWiki/blob/master/docs/terminalapi.yaml)
+### методы REST API подключаемого ресурса: [Ссылка на файл yaml](https://github.com/FaceChainTeam/PublicWiki/blob/master/docs/integratorapi_v3.yaml)
 
 Для просмотра файла API используйте [https://editor.swagger.io/](https://editor.swagger.io/)
 
